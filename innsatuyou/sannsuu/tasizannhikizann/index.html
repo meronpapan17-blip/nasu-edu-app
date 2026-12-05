@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くりあがり・くりさがりプリント</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、すっきり。学校で配るプリントそのもの
+   IDEA: 机の上のA4プリント。上に操作バー、下に紙そのものがあって、印刷するとそのまま出る
+   PICTURE: A4の紙（問題50問）が画面の主役
+   COLOUR and TYPE: 黒板の深緑 #1f4d3a をバーに、紙は白、答えは赤ペン #d8342c。Zen Maru Gothic＋教科書体風 Klee One
+   LAYOUT: 上に操作、下に紙。スマホでは紙を縮小表示 */
+:root{color-scheme:light dark;--bg:light-dark(#e9ece6,#15201b);--ink:light-dark(#1b1f1c,#e8ece8);--bar:light-dark(#1f4d3a,#163a2c);--red:#d8342c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{background:var(--bar);color:#f3f6f1;padding:18px max(4vw,16px) 20px}
+.bar h1{margin:0 0 4px;font-size:clamp(22px,3.4vw,32px);line-height:1.15;text-wrap:balance}
+.bar p{margin:0 0 14px;opacity:.85;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button,.ctl select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid #f3f6f1;padding:0 16px;cursor:pointer}
+.ctl button{background:#f6d860;color:#1b1f1c;border-color:#f6d860;font-weight:700}
+.ctl button.ghost{background:transparent;color:#f3f6f1;border-color:#f3f6f1;font-weight:500}
+.ctl select{background:#f3f6f1;color:#1b1f1c}
+.ctl label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.ctl input[type=checkbox]{width:22px;height:22px;accent-color:#f6d860}
+:focus-visible{outline:3px solid #f6d860;outline-offset:2px}
+.tip{font-size:13px;opacity:.8;margin-top:10px}
+</style>
+<header class="bar">
+  <h1>20までの くりあがり・くりさがり 50もん</h1>
+  <p>ボタンを押すたびに式がランダムに変わります。A4 1枚に50問、答えのページつき。</p>
+  <div class="ctl">
+    <button id="gen" type="button">あたらしい もんだい</button>
+    <button id="prt" type="button">いんさつする</button>
+    <select id="mode" aria-label="問題の種類">
+      <option value="mix">たし算とひき算をまぜる</option>
+      <option value="add">たし算だけ</option>
+      <option value="sub">ひき算だけ</option>
+    </select>
+    <label><input type="checkbox" id="ten"> 答えが10・10−□も入れる</label>
+    <label><input type="checkbox" id="withkey" checked> 答えのページも印刷</label>
+    <button id="ans" class="ghost" type="button" aria-pressed="false">答えを見る</button>
+    <button id="cp" class="ghost" type="button">問題をコピー</button>
+  </div>
+  <div class="tip">印刷の設定は 用紙A4・倍率100%（「ページに合わせる」はオフ）・余白なし がおすすめです。<span id="msg"></span></div>
+</header>
+
+<style>
+.desk{padding:24px 12px 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.wrap{width:100%;max-width:794px}
+.sheet{background:#fff;color:#111;width:794px;height:1123px;padding:52px 56px 40px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 12px 30px rgba(0,0,0,.18);transform-origin:top left;position:relative;font-family:"Zen Maru Gothic",sans-serif}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2.5px solid #111;padding-bottom:10px;margin-bottom:14px}
+.head h2{margin:0;font-size:24px;line-height:1.1}
+.head .sub{font-size:13px;color:#555;margin-top:4px}
+.fields{display:flex;gap:14px;font-size:15px;white-space:nowrap}
+.fields span{display:inline-block;border-bottom:1.5px solid #111;min-width:70px}
+.fields .nm{min-width:150px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(25,1fr);column-gap:40px;height:930px}
+.q{display:flex;align-items:center;font-family:"Klee One","Zen Maru Gothic",serif;font-size:24px;border-bottom:1px dotted #bbb;white-space:nowrap}
+.q i{font-style:normal;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;color:#777;width:40px}
+.q b{font-weight:600;display:inline-block;width:1.3em;text-align:right}
+.q .op{width:1.4em;text-align:center}
+.q .box{display:inline-block;width:62px;height:34px;border:1.5px solid #333;border-radius:6px;margin-left:6px;text-align:center;line-height:32px;color:var(--red);font-weight:600}
+.foot{position:absolute;left:56px;right:56px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:#777}
+.sheet .box em{visibility:hidden;font-style:normal}
+.sheet.show .box em,.sheet.key .box em{visibility:visible}
+.key .head h2::after{content:"（こたえ）";color:var(--red);font-size:18px}
+.key-wrap{display:none}
+</style>
+<main class="desk">
+  <div class="wrap" id="w1"><div class="sheet" id="s1"></div></div>
+  <div class="wrap key-wrap" id="w2"><div class="sheet key" id="s2"></div></div>
+</main>
+
+<style>
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .desk{padding:0;gap:0;display:block}
+  .wrap{max-width:none;height:auto!important;width:auto}
+  .key-wrap{display:block}
+  body.nokey .key-wrap{display:none}
+  body.nokey .sheet{break-after:auto}
+  .sheet{transform:none!important;box-shadow:none;width:210mm;height:296mm;padding:13mm 14mm 10mm;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet.show:not(.key) .box em{visibility:hidden}
+  .grid{height:238mm}
+  .head h2{white-space:nowrap;font-size:21px}
+  .fields{gap:10px;font-size:14px}.fields .nm{min-width:120px}
+  .foot{left:14mm;right:14mm;bottom:6mm}
+}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// 候補をすべて列挙：たし算は 1けた＋1けたで答えが11〜18（チェック時は10も）、ひき算はその逆
+function pool(withTen){
+  const add=[],sub=[];
+  for(let a=1;a<=9;a++)for(let b=1;b<=9;b++){
+    const s=a+b;
+    if(s>=11||(withTen&&s===10)){add.push([a,'＋',b,s]);sub.push([s,'−',b,a])}
+  }
+  return {add,sub};
+}
+// 必要な数だけ取り出す（まず重複なし、足りなければ2周目）
+function take(list,n){let out=[];while(out.length<n)out=out.concat(shuffle(list.slice()));return out.slice(0,n)}
+
+let probs=[],no='';
+function make(){
+  const m=$('mode').value,P=pool($('ten').checked);
+  if(m==='add')probs=take(P.add,50);
+  else if(m==='sub')probs=take(P.sub,50);
+  else probs=shuffle(take(P.add,25).concat(take(P.sub,25)));
+  no=String(1000+rnd(9000));
+  render();
+}
+const title={mix:'くりあがり・くりさがりの けいさん',add:'くりあがりの たしざん',sub:'くりさがりの ひきざん'};
+function sheet(){
+  const rows=probs.map((p,i)=>`<div class="q"><i>(${i+1})</i><b>${p[0]}</b><span class="op">${p[1]}</span><b>${p[2]}</b><span class="op">＝</span><span class="box"><em>${p[3]}</em></span></div>`).join('');
+  return `<div class="head"><div><h2>${title[$('mode').value]}</h2><div class="sub">20までの かず ・ 50もん</div></div>
+  <div class="fields"><div>　月　　日</div><div>なまえ <span class="nm"></span></div><div><span></span> / 50</div></div></div>
+  <div class="grid">${rows}</div>
+  <div class="foot"><span>かかった じかん：　　ふん　　びょう</span><span>プリント No.${no}</span></div>`;
+}
+function render(){$('s1').innerHTML=sheet();$('s2').innerHTML=sheet();fit()}
+
+// 画面幅にあわせて紙を縮小
+function fit(){
+  for(const w of [$('w1'),$('w2')]){
+    const s=w.firstElementChild,k=Math.min(1,w.clientWidth/794);
+    s.style.transform=`scale(${k})`;w.style.height=(1123*k)+'px';
+  }
+}
+const ro=new ResizeObserver(fit);ro.observe($('w1'));
+
+$('gen').addEventListener('click',make);
+$('withkey').addEventListener('change',()=>document.body.classList.toggle('nokey',!$('withkey').checked));
+$('prt').addEventListener('click',()=>{
+  document.body.classList.toggle('nokey',!$('withkey').checked);
+  try{window.print()}catch(_){$('msg').textContent='　→ ブラウザのメニューから印刷してください'}
+});
+$('mode').addEventListener('change',make);
+$('ten').addEventListener('change',make);
+$('ans').addEventListener('click',e=>{
+  const on=$('s1').classList.toggle('show');
+  e.currentTarget.setAttribute('aria-pressed',on);
+  e.currentTarget.textContent=on?'答えをかくす':'答えを見る';
+});
+$('cp').addEventListener('click',async()=>{
+  const t=probs.map((p,i)=>`(${i+1}) ${p[0]} ${p[1]==='＋'?'+':'-'} ${p[2]} = ${p[3]}`).join('\n');
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='　→ コピーしました（答えつき）'}
+  catch(_){$('msg').textContent='　→ コピーできませんでした'}
+});
+make();
+}
+</script>
+</body>
+</html>
