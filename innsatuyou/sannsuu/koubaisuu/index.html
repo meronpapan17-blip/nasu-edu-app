@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公倍数・最小公倍数 練習プリント メーカー</title>
+<style>
+.kb-print{--ink:#1f2a37;--sub:#5b6b7c;--line:#cfd8e3;--accent:#2f6fb3;--ok:#1a8f4c;--ng:#d0342c;--paper:#fff;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--ink);line-height:1.7;}
+body{margin:0;background:#f3f5f8;}
+.kb-print *{box-sizing:border-box;}
+.kb-print .wrap{max-width:840px;margin:0 auto;padding:24px 16px 48px;}
+.kb-print .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px;}
+.kb-print .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;}
+.kb-print .panel label{font-size:14px;}
+.kb-print select,.kb-print input.no-in{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;}
+.kb-print input.no-in{width:100px;}
+.kb-print details{margin-top:10px;font-size:14px;}
+.kb-print summary{cursor:pointer;color:var(--accent);}
+.kb-print .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px;margin-top:8px;}
+.kb-print .types label{display:flex;gap:6px;align-items:center;}
+.kb-print button{font:inherit;font-size:15px;border:1px solid var(--accent);background:#fff;color:var(--accent);padding:7px 14px;border-radius:8px;cursor:pointer;}
+.kb-print button.primary{background:var(--accent);color:#fff;}
+.kb-print button:hover{opacity:.85;}
+.kb-print .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.kb-print .sheet{background:var(--paper);border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:32px 36px;}
+.kb-print header.top{border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:18px;}
+.kb-print h1{font-size:23px;margin:0 0 2px;letter-spacing:.04em;}
+.kb-print .sheetinfo{font-size:13px;color:var(--sub);margin-bottom:4px;}
+.kb-print .meta{display:flex;flex-wrap:wrap;gap:18px;font-size:15px;color:var(--sub);}
+.kb-print .meta span.blank{display:inline-block;min-width:150px;border-bottom:1px solid var(--ink);}
+.kb-print .meta .score{margin-left:auto;font-weight:bold;color:var(--ink);}
+.kb-print .hint{background:#eef4fb;border-left:4px solid var(--accent);padding:10px 14px;font-size:14px;margin:0 0 20px;border-radius:0 6px 6px 0;}
+.kb-print .hint b{color:var(--accent);}
+.kb-print .sec{margin-bottom:22px;}
+.kb-print h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px;break-after:avoid;}
+.kb-print .secno{flex:none;display:inline-flex;width:27px;height:27px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:14px;}
+.kb-print ol.grid{list-style:none;padding:0;margin:0;display:grid;gap:6px 24px;}
+.kb-print ol.one{grid-template-columns:1fr;}
+.kb-print ol.two{grid-template-columns:1fr 1fr;}
+.kb-print ol.word{grid-template-columns:1fr;gap:10px;}
+.kb-print .q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line);break-inside:avoid;}
+.kb-print .no{color:var(--sub);min-width:38px;font-size:14px;}
+.kb-print .qt{font-weight:bold;min-width:100px;}
+.kb-print .q.long .qt{font-weight:normal;min-width:0;}
+.kb-print .q.k3 .qt{min-width:62px;}
+.kb-print .q.k3 input.ans{width:44px;}
+.kb-print .line{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;}
+.kb-print input.ans{width:54px;font:inherit;font-size:16px;text-align:center;border:none;border-bottom:1.5px solid var(--ink);background:transparent;padding:2px 0;border-radius:0;}
+.kb-print input.ans.s{width:42px;}
+.kb-print input.ans.ox{width:40px;}
+.kb-print input.ans:focus{outline:none;background:#fff8d6;}
+.kb-print input.ans.ok{color:var(--ok);border-color:var(--ok);}
+.kb-print input.ans.ng{color:var(--ng);border-color:var(--ng);background:#fdecea;}
+.kb-print .mark{font-size:20px;font-weight:bold;margin-left:6px;min-width:22px;}
+.kb-print .mark.ok{color:var(--ok);}
+.kb-print .mark.ng{color:var(--ng);}
+.kb-print .q.word{align-items:flex-start;flex-wrap:nowrap;}
+.kb-print .q.word .body{flex:1;}
+.kb-print .q.word p{margin:0 0 4px;}
+.kb-print .answers{display:none;margin-top:28px;}
+.kb-print.show-key .answers{display:block;}
+.kb-print .answers h2{font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:4px;display:block;}
+.kb-print .answers h3{font-size:14px;margin:12px 0 4px;}
+.kb-print .keylist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px 16px;font-size:13.5px;}
+.kb-print .keylist.wide{grid-template-columns:1fr;}
+.kb-print footer{font-size:12px;color:var(--sub);text-align:center;margin-top:20px;}
+@media (max-width:600px){
+  .kb-print .sheet{padding:20px 14px;}
+  .kb-print ol.two{grid-template-columns:1fr;}
+}
+@media print{
+  @page{size:A4;margin:12mm;}
+  body{background:#fff;}
+  .kb-print .panel,.kb-print .toolbar,.kb-print footer{display:none;}
+  .kb-print .wrap{padding:0;max-width:none;}
+  .kb-print .sheet{box-shadow:none;padding:0;}
+  .kb-print .mark{display:none;}
+  .kb-print input.ans{color:var(--ink)!important;background:transparent!important;border-color:var(--ink)!important;}
+  .kb-print input.ans::placeholder{color:transparent;}
+  .kb-print .answers{break-before:page;}
+  .kb-print .sec{margin-bottom:12px;}
+  .kb-print .q{padding:2px 0;}
+  .kb-print{line-height:1.6;}
+  .kb-print .q.word p{margin:0 0 2px;font-size:14.5px;}
+  .kb-print ol.word{gap:6px;}
+  .kb-print .hint{margin-bottom:12px;padding:6px 12px;}
+}
+</style>
+</head>
+<body>
+<div class="kb-print" id="kb-print">
+<div class="wrap">
+  <div class="panel">
+    <div class="row">
+      <label>レベル
+        <select id="kb-lv">
+          <option value="1">やさしい</option>
+          <option value="2" selected>ふつう</option>
+          <option value="3">チャレンジ</option>
+        </select>
+      </label>
+      <label>問題数
+        <select id="kb-n">
+          <option>20</option><option>30</option><option>40</option><option selected>50</option>
+        </select>
+      </label>
+      <label>プリント番号 <input class="no-in" id="kb-no" inputmode="numeric"></label>
+      <button type="button" data-act="make">この番号で作る</button>
+      <button type="button" class="primary" data-act="new">新しいプリントを作る</button>
+    </div>
+    <details>
+      <summary>問題のしゅるいをえらぶ</summary>
+      <div class="types" id="kb-types"></div>
+    </details>
+  </div>
+  <div class="toolbar">
+    <button class="primary" type="button" data-act="check">答え合わせ</button>
+    <button type="button" data-act="key">答えを見る</button>
+    <button type="button" data-act="clear">ぜんぶ消す</button>
+    <button type="button" data-act="print">印刷する</button>
+  </div>
+  <div class="sheet">
+    <header class="top">
+      <div class="sheetinfo" id="kb-info"></div>
+      <h1>公倍数・最小公倍数 れんしゅうプリント</h1>
+      <div class="meta">
+        <span>名前 <span class="blank"></span></span>
+        <span>　月　　日</span>
+        <span class="score"><span id="kb-score">　</span> / <span id="kb-total">50</span></span>
+      </div>
+    </header>
+    <p class="hint"><b>おぼえよう</b>　2つ以上の数に共通な倍数を<b>公倍数</b>、公倍数のうちいちばん小さい数を<b>最小公倍数</b>といいます。公倍数は、最小公倍数の倍数になっています。<br>れい：4 と 6 の公倍数は 12、24、36…　最小公倍数は 12</p>
+    <div id="kb-body"></div>
+    <div class="answers" id="kb-answers"></div>
+  </div>
+  <footer>プリント番号・レベル・問題数・しゅるいが同じなら、いつでも同じプリントが出ます。ページのURLにも記録されるので、URLを共有すれば同じプリントを開けます。</footer>
+</div>
+</div>
+<script>
+/*GEN-START*/
+var KBGen=(function(){
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function lcmArr(v){return v.reduce(lcm);}
+var LV={1:{name:'やさしい',min:2,max:9,maxL:40,max3:6,maxL3:60},
+        2:{name:'ふつう',min:2,max:15,maxL:90,max3:10,maxL3:120},
+        3:{name:'チャレンジ',min:3,max:24,maxL:180,max3:15,maxL3:240}};
+function box(ans,cls){return '<input class="ans'+(cls?' '+cls:'')+'" inputmode="'+(cls==='ox'?'text':'numeric')+'" autocomplete="off" data-a="'+ans+'" aria-label="答え">';}
+function boxes(arr){return arr.map(function(v){return box(v);}).join('、');}
+
+function Ctx(rng,lv){this.r=rng;this.lv=lv;this.c=LV[lv];this.used={};}
+Ctx.prototype.ri=function(a,b){return a+Math.floor(this.r()*(b-a+1));};
+Ctx.prototype.pick=function(arr){return arr[Math.floor(this.r()*arr.length)];};
+Ctx.prototype.shuffle=function(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(this.r()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;};
+Ctx.prototype.pair=function(o){
+  o=o||{};var c=this.c,mn=o.min||c.min,mx=o.max||c.max,maxL=o.maxL||c.maxL,minL=o.minL||6,best=null;
+  for(var t=0;t<1000;t++){
+    var a=this.ri(mn,mx),b=this.ri(mn,mx);if(a===b)continue;if(a>b){var s=a;a=b;b=s;}
+    var l=lcm(a,b);if(l>maxL||l<minL)continue;
+    if(b%a===0&&t<700&&this.r()<0.7)continue;       // 片方がもう片方の倍数になる組は少なめに
+    best={a:a,b:b,l:l};var key='p'+a+'_'+b;
+    if(this.used[key]&&t<900)continue;
+    this.used[key]=1;return best;
+  }
+  return best||{a:2,b:3,l:6};
+};
+Ctx.prototype.triple=function(o){
+  o=o||{};var c=this.c,mx=o.max||c.max3,maxL=o.maxL||c.maxL3,best=null;
+  for(var t=0;t<2000;t++){
+    var v=[this.ri(2,mx),this.ri(2,mx),this.ri(2,mx)].sort(function(x,y){return x-y;});
+    if(v[0]===v[1]||v[1]===v[2])continue;
+    var l=lcmArr(v);if(l>maxL||l<8)continue;
+    if(l===v[2]&&t<1500&&this.r()<0.75)continue;      // いちばん大きい数がそのまま答えになる組は少なめに
+    best={v:v,l:l};var key='t'+v.join('_');
+    if(this.used[key]&&t<1800)continue;
+    this.used[key]=1;return best;
+  }
+  return best||{v:[2,3,4],l:12};
+};
+
+/* ---- 文章題のテンプレート ---- */
+var MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+var WORD=[
+ {id:'bus',lv:1,f:function(x){
+   var p=x.pair({min:4,max:x.lv===1?15:20,maxL:x.lv===1?60:120,minL:12}),h=x.ri(6,9),tot=h*60+p.l,hh=Math.floor(tot/60),mm=tot%60;
+   return {q:'駅から、Aのバスは'+p.a+'分おき、Bのバスは'+p.b+'分おきに出発します。午前'+h+'時に2台が同時に出発しました。次に2台が同時に出発するのは午前何時何分ですか。',
+     ans:'午前 '+box(hh,'s')+' 時 '+box(mm,'s')+' 分',key:'午前'+hh+'時'+mm+'分（'+p.l+'分後）',m:{t:'lcm',v:[p.a,p.b],x:p.l,chk:[hh,mm],h:h}};}},
+ {id:'lamp',lv:1,f:function(x){
+   var p=x.pair({min:2,max:x.lv===1?10:16,maxL:x.lv===1?60:120}),c=x.pick([['赤い','青い'],['黄色い','緑の'],['白い','オレンジの']]);
+   return {q:c[0]+'ランプは'+p.a+'秒ごと、'+c[1]+'ランプは'+p.b+'秒ごとに光ります。2つが同時に光ってから、次に同時に光るのは何秒後ですか。',
+     ans:box(p.l)+' 秒後',key:p.l+'秒後',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'square',lv:1,f:function(x){
+   var p=x.pair({min:2,max:x.lv===1?9:15,maxL:x.lv===1?40:90}),both=x.lv>=2&&x.r()<0.6,cnt=(p.l/p.a)*(p.l/p.b);
+   var q='たて'+p.a+'cm、横'+p.b+'cmの長方形のカードを、同じ向きにすきまなくならべて、できるだけ小さい正方形を作ります。';
+   if(both)return {q:q+'正方形の1辺は何cmですか。また、カードは何まい使いますか。',ans:'1辺 '+box(p.l)+' cm、カード '+box(cnt)+' まい',key:'1辺'+p.l+'cm、'+cnt+'まい',m:{t:'lcm',v:[p.a,p.b],chk:[p.l,cnt],cnt:1}};
+   return {q:q+'正方形の1辺は何cmになりますか。',ans:'1辺 '+box(p.l)+' cm',key:p.l+'cm',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'candy',lv:1,f:function(x){
+   var p=x.pair({min:3,max:x.lv===1?9:15,maxL:x.lv===1?40:90}),it=x.pick([['あめ','個'],['クッキー','まい'],['えんぴつ','本'],['シール','まい']]);
+   return {q:it[0]+'を何人かに'+p.a+it[1]+'ずつ配っても、'+p.b+it[1]+'ずつ配っても、ちょうど配りきれるようにします。'+it[0]+'はいちばん少なくて何'+it[1]+'あればよいですか。',
+     ans:box(p.l)+' '+it[1],key:p.l+it[1],m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'library',lv:1,f:function(x){
+   var p=x.pair({min:2,max:x.lv===1?7:12,maxL:x.lv===1?30:72}),nm=x.pick([['姉','弟'],['ゆうと','さくら'],['兄','妹'],['お父さん','お母さん']]),pl=x.pick(['図書館','プール','公園']);
+   var q=nm[0]+'は'+p.a+'日ごと、'+nm[1]+'は'+p.b+'日ごとに'+pl+'へ行きます。';
+   if(x.lv>=2&&x.r()<0.5){
+     var mo=x.pick([4,5,6,9,10]),d=1+p.l,m=mo;while(d>MDAYS[m-1]){d-=MDAYS[m-1];m++;}
+     return {q:q+mo+'月1日に2人がいっしょに行きました。次に2人がいっしょに行くのは何月何日ですか。',ans:box(m,'s')+' 月 '+box(d,'s')+' 日',key:m+'月'+d+'日（'+p.l+'日後）',m:{t:'lcm',v:[p.a,p.b],chk:[m,d],mo:mo}};
+   }
+   return {q:q+'今日、2人がいっしょに行きました。次に2人がいっしょに行くのは何日後ですか。',ans:box(p.l)+' 日後',key:p.l+'日後',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'books',lv:1,f:function(x){
+   var p=x.pair({min:2,max:x.lv===1?9:15,maxL:x.lv===1?45:90}),both=x.lv>=2&&x.r()<0.5;
+   var q='あつさ'+p.a+'cmの本と、あつさ'+p.b+'cmの本があります。それぞれ別々に積み上げていくとき、2つの高さが初めて同じになるのは何cmのときですか。';
+   if(both)return {q:q+'また、そのとき本はそれぞれ何さつですか。',ans:box(p.l)+' cm、'+p.a+'cmの本 '+box(p.l/p.a)+' さつ、'+p.b+'cmの本 '+box(p.l/p.b)+' さつ',key:p.l+'cm、'+(p.l/p.a)+'さつと'+(p.l/p.b)+'さつ',m:{t:'lcm',v:[p.a,p.b],chk:[p.l,p.l/p.a,p.l/p.b],div:1}};
+   return {q:q,ans:box(p.l)+' cm',key:p.l+'cm',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'lap',lv:1,f:function(x){
+   var p=x.pair({min:3,max:x.lv===1?10:18,maxL:x.lv===1?40:120});
+   return {q:'池のまわりを1周するのに、Aさんは'+p.a+'分、Bさんは'+p.b+'分かかります。2人が同じ場所から同時に出発して何周も回るとき、次に2人が同時に出発した場所にもどってくるのは何分後ですか。',
+     ans:box(p.l)+' 分後',key:p.l+'分後',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'stairs',lv:1,f:function(x){
+   var p=x.pair({min:2,max:x.lv===1?6:9,maxL:x.lv===1?30:60});
+   return {q:'兄は階段を'+p.a+'段ずつ、弟は'+p.b+'段ずつのぼります。2人とも階段の下から同時にのぼりはじめるとき、2人がどちらもふむ段のうち、いちばん下の段は何段目ですか。',
+     ans:box(p.l)+' 段目',key:p.l+'段目',m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'buzzer',lv:2,f:function(x){
+   var p=x.pair({min:3,max:15,maxL:60}),N=p.l*x.ri(3,6)+x.ri(0,p.l-1),k=Math.floor(N/p.l);
+   return {q:'Aのブザーは'+p.a+'秒ごと、Bのブザーは'+p.b+'秒ごとに鳴ります。2つが同時に鳴ってから'+N+'秒後までの間に、2つが同時に鳴るのは何回ありますか。（はじめの1回はふくみません）',
+     ans:box(k)+' 回',key:k+'回（'+p.l+'秒ごと）',m:{t:'cnt',v:[p.a,p.b],N:N,chk:[k]}};}},
+ {id:'three',lv:2,f:function(x){
+   var t=x.triple({max:x.lv===2?10:15,maxL:x.lv===2?60:120}),h=x.ri(6,9);
+   return {q:'3つの電車が、それぞれ'+t.v[0]+'分、'+t.v[1]+'分、'+t.v[2]+'分おきに駅を出発します。午前'+h+'時に3つが同時に出発しました。次に3つが同時に出発するのは何分後ですか。',
+     ans:box(t.l)+' 分後',key:t.l+'分後',m:{t:'lcm',v:t.v,chk:[t.l]}};}},
+ {id:'rem',lv:3,f:function(x){
+   var p=x.pair({min:3,max:12,maxL:90}),r=x.ri(1,p.a-1);
+   return {q:p.a+'でわっても'+p.b+'でわっても'+r+'あまる整数のうち、'+r+'より大きいいちばん小さい数はいくつですか。',
+     ans:box(p.l+r),key:String(p.l+r)+'（'+p.l+'＋'+r+'）',m:{t:'rem',v:[p.a,p.b],r:r,chk:[p.l+r]}};}}
+];
+
+/* ---- 問題のしゅるい ---- */
+var TYPES=[
+ {id:'bai',label:'倍数を書く',title:'倍数を小さい順に5つ書きましょう。',layout:'one',w:1,gen:function(x){
+   var mn={1:2,2:3,3:6}[x.lv],mx={1:9,2:12,3:19}[x.lv],n,t=0;do{n=x.ri(mn,mx);t++;}while(x.used['b'+n]&&t<60);x.used['b'+n]=1;
+   var a=[1,2,3,4,5].map(function(i){return n*i;});
+   return {q:n+' の倍数',ans:boxes(a),key:a.join('、'),m:{t:'mul',n:n,chk:a}};}},
+ {id:'kou3',label:'公倍数を3つ書く',title:'2つの数の公倍数を、小さい順に3つ書きましょう。',layout:'two',w:1.5,cls:'k3',gen:function(x){
+   var p=x.pair(),a=[p.l,p.l*2,p.l*3];
+   return {q:p.a+' と '+p.b,ans:boxes(a),key:a.join('、'),m:{t:'cm',v:[p.a,p.b],chk:a}};}},
+ {id:'lcm2',label:'最小公倍数（2つの数）',title:'最小公倍数を求めましょう。',layout:'two',w:3,gen:function(x){
+   var p=x.pair();return {q:'( '+p.a+' , '+p.b+' )',ans:box(p.l),key:String(p.l),m:{t:'lcm',v:[p.a,p.b],chk:[p.l]}};}},
+ {id:'lcm3',label:'最小公倍数（3つの数）',title:'3つの数の最小公倍数を求めましょう。',layout:'two',w:1,gen:function(x){
+   var t=x.triple();return {q:'( '+t.v.join(' , ')+' )',ans:box(t.l),key:String(t.l),m:{t:'lcm',v:t.v,chk:[t.l]}};}},
+ {id:'fill',label:'□にあてはまる数',title:'2つの数の公倍数を小さい順にならべました。□にあてはまる数を書きましょう。',layout:'one',w:1,gen:function(x){
+   var p=x.pair(),idx=x.shuffle(x.lv===1?[1,2,3,4]:[0,1,2,3,4]).slice(0,2).sort(),parts=[],chk=[];
+   for(var i=0;i<5;i++){var v=p.l*(i+1);if(idx.indexOf(i)>=0){parts.push(box(v));chk.push(v);}else parts.push('<b>'+v+'</b>');}
+   return {q:p.a+' と '+p.b+' の公倍数',ans:parts.join('、')+'、…',key:chk.join('、'),m:{t:'cm',v:[p.a,p.b],chk:chk,idx:idx}};}},
+ {id:'judge',label:'○×もんだい',title:'正しいものには○、まちがっているものには×を書きましょう。',layout:'two',w:1.5,cls:'long',gen:function(x){
+   var p=x.pair(),N,ok=x.r()<0.5;
+   if(ok){N=p.l*x.ri(1,4);}
+   else{var t=0;do{var base=x.pick([p.a,p.b]);N=base*x.ri(2,Math.max(2,Math.floor(p.l*4/base)));t++;}while((N%p.l===0||N===p.a||N===p.b)&&t<100);if(N%p.l===0){ok=true;}}
+   return {q:N+' は、'+p.a+' と '+p.b+' の公倍数',ans:box(ok?'o':'x','ox'),key:ok?'○':'×（'+N+'は'+(N%p.a?p.a:p.b)+'でわり切れない）',m:{t:'judge',v:[p.a,p.b],N:N,chk:[ok?'o':'x']}};}},
+ {id:'nth',label:'○番目の公倍数',title:'つぎの数を求めましょう。',layout:'one',w:1,cls:'long',gen:function(x){
+   var p=x.pair(),n=x.ri(2,x.lv===1?4:6);
+   return {q:p.a+' と '+p.b+' の公倍数で、小さいほうから '+n+' 番目の数',ans:box(p.l*n),key:String(p.l*n),m:{t:'nth',v:[p.a,p.b],n:n,chk:[p.l*n]}};}},
+ {id:'over',label:'○より大きい公倍数',title:'つぎの数を求めましょう。',layout:'one',w:1,cls:'long',gen:function(x){
+   var p=x.pair(),N;do{N=x.ri(p.l+1,p.l*6);}while(N%p.l===0);var a=(Math.floor(N/p.l)+1)*p.l;
+   var near=x.lv>=2&&x.r()<0.4;
+   if(near){var lo=Math.floor(N/p.l)*p.l,hi=lo+p.l;if(N-lo===hi-N)N++;var b=(N-lo<hi-N)?lo:hi;
+     return {q:p.a+' と '+p.b+' の公倍数で、'+N+' にいちばん近い数',ans:box(b),key:String(b),m:{t:'near',v:[p.a,p.b],N:N,chk:[b]}};}
+   return {q:p.a+' と '+p.b+' の公倍数で、'+N+' より大きい いちばん小さい数',ans:box(a),key:String(a),m:{t:'over',v:[p.a,p.b],N:N,chk:[a]}};}},
+ {id:'count',label:'公倍数の個数',title:'つぎの問いに答えましょう。',layout:'one',w:1,cls:'long',gen:function(x){
+   var N=x.pick({1:[30,50,100],2:[50,100,200],3:[100,200,300,500]}[x.lv]),p=x.pair({maxL:Math.min(x.c.maxL,Math.floor(N/2))}),k=Math.floor(N/p.l);
+   return {q:'1 から '+N+' までの整数のうち、'+p.a+' と '+p.b+' の公倍数は何個ありますか。',ans:box(k)+' 個',key:k+'個（'+p.l+'の倍数）',m:{t:'cnt',v:[p.a,p.b],N:N,chk:[k]}};}},
+ {id:'digit',label:'○けたの公倍数',title:'つぎの数を求めましょう。',layout:'one',w:0.7,cls:'long',gen:function(x){
+   var p=x.pair({maxL:Math.min(x.c.maxL,45)}),kind=x.pick(p.l<10?['max2','min3','min2']:['max2','min3']),a,q;
+   if(kind==='max2'){a=Math.floor(99/p.l)*p.l;q='いちばん大きい2けたの数';}
+   else if(kind==='min3'){a=Math.ceil(100/p.l)*p.l;q='いちばん小さい3けたの数';}
+   else{a=Math.ceil(10/p.l)*p.l;q='いちばん小さい2けたの数';}
+   return {q:p.a+' と '+p.b+' の公倍数で、'+q,ans:box(a),key:String(a),m:{t:'digit',v:[p.a,p.b],kind:kind,chk:[a]}};}},
+ {id:'word',label:'文章題',title:'文章題　よく読んで答えましょう。',layout:'word',w:2.5,gen:function(x){
+   if(!x.wq||!x.wq.length){x.wq=x.shuffle(WORD.filter(function(w){return w.lv<=x.lv;}));}
+   return x.wq.shift().f(x);}}
+];
+
+function alloc(types,N){
+  var sum=types.reduce(function(s,t){return s+t.w;},0),res=types.map(function(t){var e=N*t.w/sum;return {t:t,n:Math.floor(e),r:e-Math.floor(e)};});
+  var left=N-res.reduce(function(s,o){return s+o.n;},0);
+  res.slice().sort(function(a,b){return b.r-a.r;}).slice(0,left).forEach(function(o){o.n++;});
+  res.forEach(function(o){if(o.n===0&&N>=types.length){var big=res.reduce(function(m,z){return z.n>m.n?z:m;});big.n--;o.n=1;}});
+  return res;
+}
+
+function make(no,lv,N,typeIds){
+  var types=TYPES.filter(function(t){return typeIds.indexOf(t.id)>=0;});if(!types.length)types=TYPES;
+  var seed=hashStr(no+'|'+lv+'|'+N+'|'+types.map(function(t){return t.id;}).join(','));
+  var x=new Ctx(mulberry32(seed),lv),num=0,secs=[],seen={};
+  alloc(types,N).forEach(function(o){
+    if(!o.n)return;var items=[];
+    for(var i=0;i<o.n;i++){num++;var p,tr=0;do{p=o.t.gen(x);tr++;}while(seen[p.q]&&tr<25);seen[p.q]=1;p.no=num;items.push(p);}
+    secs.push({type:o.t,items:items});
+  });
+  return {secs:secs,total:num,lvName:LV[lv].name};
+}
+
+function render(sheet){
+  var body=[],key=[];
+  sheet.secs.forEach(function(s,si){
+    var t=s.type;
+    body.push('<section class="sec"><h2><span class="secno">'+(si+1)+'</span>'+t.title+'</h2><ol class="grid '+t.layout+'">');
+    s.items.forEach(function(p){
+      if(t.layout==='word')body.push('<li class="q word"><span class="no">('+p.no+')</span><div class="body"><p>'+p.q+'</p><div class="line">答え　'+p.ans+'<span class="mark"></span></div></div></li>');
+      else body.push('<li class="q'+(t.cls?' '+t.cls:'')+'"><span class="no">('+p.no+')</span><span class="qt">'+p.q+'</span><span class="line">→ '+p.ans+'<span class="mark"></span></span></li>');
+    });
+    body.push('</ol></section>');
+    key.push('<h3>'+(si+1)+'　'+t.label+'</h3><ul class="keylist'+(t.layout==='word'||t.id==='judge'?' wide':'')+'">'+s.items.map(function(p){return '<li><b>('+p.no+')</b> '+p.key+'</li>';}).join('')+'</ul>');
+  });
+  return {body:body.join(''),key:'<h2>こたえ</h2>'+key.join('')};
+}
+
+return {TYPES:TYPES,WORD:WORD,LV:LV,make:make,render:render,lcm:lcm,gcd:gcd};
+})();
+/*GEN-END*/
+
+(function(){
+  var root=document.getElementById('kb-print');
+  var $=function(id){return document.getElementById(id);};
+  var typeBox=$('kb-types');
+  KBGen.TYPES.forEach(function(t){
+    typeBox.insertAdjacentHTML('beforeend','<label><input type="checkbox" value="'+t.id+'" checked> '+t.label+'</label>');
+  });
+  function selTypes(){return Array.prototype.map.call(typeBox.querySelectorAll('input:checked'),function(c){return c.value;});}
+  function readURL(){
+    var q={};try{location.search.replace(/^\?/,'').split('&').forEach(function(kv){if(!kv)return;var p=kv.split('=');q[decodeURIComponent(p[0])]=decodeURIComponent(p[1]||'');});}catch(e){}
+    if(q.lv&&/^[123]$/.test(q.lv))$('kb-lv').value=q.lv;
+    if(q.n&&/^(20|30|40|50)$/.test(q.n))$('kb-n').value=q.n;
+    if(q.t){var ids=q.t.split(',');typeBox.querySelectorAll('input').forEach(function(c){c.checked=ids.indexOf(c.value)>=0;});}
+    return /^\d{1,6}$/.test(q.no||'')?q.no:null;
+  }
+  function writeURL(no){
+    try{
+      var all=selTypes().length===KBGen.TYPES.length;
+      var s='?no='+no+'&lv='+$('kb-lv').value+'&n='+$('kb-n').value+(all?'':'&t='+selTypes().join(','));
+      history.replaceState(null,'',location.pathname+s+location.hash);
+    }catch(e){}
+  }
+  function build(no){
+    no=String(no).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/\D/g,'').slice(0,6)||'1';
+    $('kb-no').value=no;
+    var ids=selTypes();if(!ids.length){alert('問題のしゅるいを1つ以上えらんでください。');return;}
+    var lv=+$('kb-lv').value,N=+$('kb-n').value;
+    var sheet=KBGen.make(no,lv,N,ids),html=KBGen.render(sheet);
+    $('kb-body').innerHTML=html.body;$('kb-answers').innerHTML=html.key;
+    $('kb-total').textContent=sheet.total;$('kb-score').textContent='　';
+    $('kb-info').textContent='プリント番号 No.'+no+'　／　レベル：'+sheet.lvName+'　／　'+sheet.total+'問';
+    writeURL(no);
+    wireInputs();
+  }
+  function rand(){return String(1+Math.floor(Math.random()*99999));}
+  function norm(v){
+    v=v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/\s/g,'');
+    if(/^(○|〇|◯|o|O|ｏ|Ｏ|まる|マル)$/.test(v))return 'o';
+    if(/^(×|✕|✖|x|X|ｘ|Ｘ|ばつ|バツ|ペケ)$/.test(v))return 'x';
+    return v.replace(/^0+(?=\d)/,'');
+  }
+  function check(){
+    var score=0;
+    root.querySelectorAll('#kb-body .line').forEach(function(line){
+      var all=true;
+      line.querySelectorAll('input.ans').forEach(function(b){
+        var ok=norm(b.value)===b.dataset.a;b.classList.toggle('ok',ok);b.classList.toggle('ng',!ok);if(!ok)all=false;
+      });
+      var m=line.querySelector('.mark');m.textContent=all?'○':'×';m.className='mark '+(all?'ok':'ng');if(all)score++;
+    });
+    $('kb-score').textContent=score;
+  }
+  function clearAll(){
+    if(!confirm('入力した答えをぜんぶ消しますか？'))return;
+    root.querySelectorAll('#kb-body input.ans').forEach(function(b){b.value='';b.classList.remove('ok','ng');});
+    root.querySelectorAll('#kb-body .mark').forEach(function(m){m.textContent='';m.className='mark';});
+    $('kb-score').textContent='　';
+  }
+  function wireInputs(){
+    var inputs=root.querySelectorAll('#kb-body input.ans');
+    inputs.forEach(function(b,i){
+      if(b.classList.contains('ox'))b.placeholder='○×';
+      b.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(inputs[i+1])inputs[i+1].focus();}});
+    });
+  }
+  root.addEventListener('click',function(e){
+    var act=e.target.dataset&&e.target.dataset.act;if(!act)return;
+    if(act==='new')build(rand());
+    if(act==='make')build($('kb-no').value||rand());
+    if(act==='check')check();
+    if(act==='clear')clearAll();
+    if(act==='print')window.print();
+    if(act==='key'){
+      var on=root.classList.toggle('show-key');e.target.textContent=on?'答えをかくす':'答えを見る';
+      if(on)$('kb-answers').scrollIntoView({behavior:'smooth'});
+    }
+  });
+  $('kb-no').addEventListener('keydown',function(e){if(e.key==='Enter')build(this.value||rand());});
+  build(readURL()||rand());
+})();
+</script>
+</body>
+</html>

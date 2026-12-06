@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分数のたし算・ひき算 計算プリント（真分数・仮分数・帯分数）</title>
+<meta name="description" content="真分数・仮分数・帯分数のたし算・ひき算の計算プリント。くり上がり・くり下がり、通分・約分、3つの分数、□を求める問題など20パターン。答えつきで何枚でも印刷・PDF保存できます。">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9ecef;
+    font-family: "BIZ UDPGothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    color: #111;
+  }
+
+  /* ---------- 設定パネル ---------- */
+  .panel {
+    max-width: 210mm; margin: 16px auto; background: #fff; border-radius: 10px;
+    padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.12); font-size: 14px;
+  }
+  .panel h1 { font-size: 19px; margin: 0 0 4px; }
+  .panel .lead { color: #555; margin: 0 0 12px; font-size: 13px; }
+  .panel .row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 10px; align-items: center; }
+  .panel fieldset { border: 1px solid #dde; border-radius: 6px; padding: 6px 10px; margin: 0; }
+  .panel legend { font-weight: bold; padding: 0 4px; }
+  .panel label { cursor: pointer; }
+  .panel input[type=number] { width: 60px; padding: 3px; }
+  .panel input[type=text] { width: 240px; padding: 3px; }
+  .patterns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .patterns fieldset label { display: block; padding: 2px 0; font-size: 13px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .presets button { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid #bbc; background: #f6f7fb; border-radius: 14px; cursor: pointer; }
+  .presets button:hover { background: #e7eaf5; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .buttons button { font: inherit; font-weight: bold; border: 0; border-radius: 6px; padding: 9px 18px; cursor: pointer; }
+  .btn-new { background: #2f7de1; color: #fff; }
+  .btn-print { background: #1d9e5a; color: #fff; }
+  .btn-new:hover { background: #2566bb; }
+  .btn-print:hover { background: #17804a; }
+  .hint { color: #666; font-size: 12px; margin-top: 8px; line-height: 1.6; }
+  .warn { color: #c0392b; font-weight: bold; }
+  .status { font-size: 13px; color: #333; margin-top: 6px; }
+  @media (max-width: 640px) { .patterns { grid-template-columns: 1fr; } }
+
+  /* ---------- 印刷ページ ---------- */
+  .page {
+    width: 210mm; height: 297mm; margin: 0 auto 16px; padding: 12mm 13mm;
+    background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .head { border-bottom: 2px solid #111; padding-bottom: 3mm; margin-bottom: 4mm; }
+  .head .title { font-size: 18pt; font-weight: bold; letter-spacing: .04em; }
+  .head .pattern { font-size: 11pt; font-weight: bold; color: #2f5fa7; margin-top: 1mm; }
+  .head .sub { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2.5mm; font-size: 11pt; gap: 4mm; }
+  .head .fields { display: flex; gap: 5mm; white-space: nowrap; }
+  .head .field span { display: inline-block; border-bottom: 1px solid #111; }
+  .head .meta { font-size: 8.5pt; color: #555; }
+  .head.small .title { font-size: 13pt; }
+
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 7mm; }
+  .grid.one { grid-template-columns: 1fr; }
+  .q { display: flex; align-items: center; font-size: 15pt; border-bottom: 1px dashed #c8c8c8; padding: 0 1mm; white-space: nowrap; }
+  .q.long { font-size: 13pt; }
+  .q .no { width: 10.5mm; font-size: 9.5pt; color: #333; flex: none; }
+  .q .op { margin: 0 1.8mm; }
+  .box { display: inline-block; width: 11mm; height: 11mm; border: 1.6px solid #111; vertical-align: middle; }
+
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.12; }
+  .frac .nu { border-bottom: 1.6px solid currentColor; padding: 0 .18em; }
+  .frac .de { padding: 0 .18em; }
+  .mixed { display: inline-flex; align-items: center; }
+  .mixed .w { font-size: 1.2em; margin-right: .08em; }
+  .int { font-size: 1.2em; }
+
+  /* 答え */
+  .ans-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 22mm; column-gap: 3mm; flex: 1; align-content: start; }
+  .a { display: flex; align-items: center; font-size: 14pt; border-bottom: 1px dashed #c8c8c8; white-space: nowrap; }
+  .a .no { width: 10mm; font-size: 9.5pt; color: #333; flex: none; }
+  .a .val { color: #c0392b; font-weight: bold; }
+  .a .alt { color: #888; font-size: 9pt; margin-left: 1.5mm; }
+
+  /* もくじ */
+  .toc { font-size: 12pt; line-height: 1.9; }
+  .toc h2 { font-size: 13pt; margin: 6mm 0 1mm; border-left: 4px solid #2f5fa7; padding-left: 3mm; }
+  .toc ol { margin: 0; padding-left: 8mm; }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .page { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panel no-print">
+  <h1>分数のたし算・ひき算 計算プリント</h1>
+  <p class="lead">練習したいパターンを選んで「プリントを作る」を押してください。問題は押すたびに変わります。答えのページもつけられます。</p>
+
+  <div class="presets">
+    <button data-preset="g4">4年（分母が同じ）ぜんぶ</button>
+    <button data-preset="g5">5年（分母がちがう）ぜんぶ</button>
+    <button data-preset="all">ぜんぶ</button>
+    <button data-preset="none">選択をはずす</button>
+  </div>
+  <div class="patterns" id="patterns"></div>
+
+  <div class="row">
+    <fieldset>
+      <legend>作り方</legend>
+      <label><input type="radio" name="mode" value="mix" checked> 選んだパターンをまぜる</label>
+      <label><input type="radio" name="mode" value="split"> パターンごとに分ける</label>
+    </fieldset>
+    <label>枚数 <input type="number" id="sheets" min="1" max="30" value="1"> 枚 <small>（分けるときは1パターンあたり）</small></label>
+    <label>1枚の問題数 <input type="number" id="count" min="10" max="100" value="50"> 問</label>
+  </div>
+  <div class="row">
+    <label>分母の最大 <input type="number" id="dmax" min="4" max="20" value="10"></label>
+    <label>タイトル <input type="text" id="title" value="分数のたし算・ひき算"></label>
+  </div>
+  <div class="row">
+    <fieldset>
+      <legend>答えの形</legend>
+      <label><input type="radio" name="fmt" value="mixed" checked> 帯分数</label>
+      <label><input type="radio" name="fmt" value="improper"> 仮分数</label>
+    </fieldset>
+    <fieldset>
+      <legend>答えのページ</legend>
+      <label><input type="radio" name="ans" value="each" checked> 各プリントのうしろ</label>
+      <label><input type="radio" name="ans" value="end"> 最後にまとめる</label>
+      <label><input type="radio" name="ans" value="none"> つけない</label>
+    </fieldset>
+  </div>
+  <div class="buttons">
+    <button class="btn-new" id="btn-new">🔄 プリントを作る</button>
+    <button class="btn-print" id="btn-print">🖨 印刷する / PDFで保存</button>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="hint">
+    ・印刷画面で「送信先：PDFに保存」を選ぶとPDFでダウンロードできます（A4・余白なし／デフォルト・倍率100%）。<br>
+    ・プリント番号が同じなら同じ問題になります。今のURLをブックマークすれば、同じプリントをいつでも出せます。
+    <span id="msg" class="warn"></span>
+  </div>
+</div>
+
+<div id="sheets-out"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ================= 乱数・分数の基本 =================
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rand, D = 10;
+  function ri(min, max) { return min + Math.floor(rand() * (max - min + 1)); }
+  function pick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+  function chance(p) { return rand() < p; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function lcm(a, b) { return a / gcd(a, b) * b; }
+
+  // 有理数 {n, d}（約分ずみ）
+  function R(n, d) { var g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
+  function addR(x, y) { return R(x.n * y.d + y.n * x.d, x.d * y.d); }
+  function subR(x, y) { return R(x.n * y.d - y.n * x.d, x.d * y.d); }
+
+  // 問題に出す数 {w, n, d}：値 = w + n/d（整数は n=0, d=1）
+  function V(o) { return R(o.w * o.d + o.n, o.d); }
+  function coprimes(d, from, to) { var a = []; for (var i = from; i <= to; i++) if (gcd(i, d) === 1) a.push(i); return a; }
+  function prop(d) { return { w: 0, n: pick(coprimes(d, 1, d - 1)), d: d }; }
+  function impr(d) { return { w: 0, n: pick(coprimes(d, d + 1, d * 3 - 1)), d: d }; }
+  function mix(d, wmin, wmax) { return { w: ri(wmin, wmax), n: pick(coprimes(d, 1, d - 1)), d: d }; }
+  function int(k) { return { w: k, n: 0, d: 1 }; }
+  function fromR(r) { // 表示用：帯分数の形に
+    if (r.d === 1) return int(r.n);
+    return { w: Math.floor(r.n / r.d), n: r.n % r.d, d: r.d };
+  }
+  function sd() { return ri(3, D); }                      // 同じ分母用
+  function dpair() {                                        // ちがう分母の組
+    for (var k = 0; k < 200; k++) {
+      var a = ri(2, D), b = ri(2, D);
+      if (a !== b && lcm(a, b) <= Math.max(24, D * 4)) return [a, b];
+    }
+    return [2, 3];
+  }
+  // 通分したときの分子
+  function numAt(o, L) { return o.n * (L / o.d); }
+
+  function P(terms, ops) { return { terms: terms, ops: ops, hole: -1 }; }
+  function sameOrProp(d, wmax) { return chance(0.35) ? prop(d) : mix(d, 1, wmax); }
+
+  // ================= パターン =================
+  var PATTERNS = [
+    // ---- 4年：分母が同じ ----
+    { id: "s1", g: 4, name: "真分数のたし算（答えが1より小さい）", gen: function () {
+      var d = sd(), a = prop(d), b = prop(d); if (a.n + b.n >= d) return null; return P([a, b], ["+"]); } },
+    { id: "s2", g: 4, name: "真分数のたし算（答えが1以上）", gen: function () {
+      var d = sd(), a = prop(d), b = prop(d); if (a.n + b.n < d) return null; return P([a, b], ["+"]); } },
+    { id: "s3", g: 4, name: "真分数のひき算", gen: function () {
+      var d = sd(), a = prop(d), b = prop(d); if (a.n <= b.n) return null; return P([a, b], ["-"]); } },
+    { id: "s4", g: 4, name: "整数から分数をひく", gen: function () {
+      var d = sd(), k = ri(1, 5), b = (k === 1 || chance(0.5)) ? prop(d) : mix(d, 1, k - 1); return P([int(k), b], ["-"]); } },
+    { id: "s5", g: 4, name: "仮分数のたし算・ひき算", gen: function () {
+      var d = sd(), a = impr(d), b = chance(0.5) ? impr(d) : prop(d);
+      if (chance(0.5)) return P(chance(0.5) ? [a, b] : [b, a], ["+"]);
+      return P([a, b], ["-"]); } },
+    { id: "s6", g: 4, name: "帯分数のたし算（くり上がりなし）", gen: function () {
+      var d = sd(), a = mix(d, 1, 4), b = sameOrProp(d, 3); if (a.n + b.n >= d) return null;
+      return P(chance(0.5) ? [a, b] : [b, a], ["+"]); } },
+    { id: "s7", g: 4, name: "帯分数のたし算（くり上がりあり）", gen: function () {
+      var d = sd(), a = mix(d, 1, 4), b = sameOrProp(d, 3); if (a.n + b.n < d) return null;
+      return P(chance(0.5) ? [a, b] : [b, a], ["+"]); } },
+    { id: "s8", g: 4, name: "帯分数のひき算（くり下がりなし）", gen: function () {
+      var d = sd(), a = mix(d, 2, 5), b = chance(0.35) ? prop(d) : mix(d, 1, a.w - 1); if (a.n <= b.n) return null;
+      return P([a, b], ["-"]); } },
+    { id: "s9", g: 4, name: "帯分数のひき算（くり下がりあり）", gen: function () {
+      var d = sd(), a = mix(d, 1, 5), b = (a.w === 1 || chance(0.35)) ? prop(d) : mix(d, 1, a.w - 1); if (a.n >= b.n) return null;
+      return P([a, b], ["-"]); } },
+    { id: "s10", g: 4, name: "答えが整数になる計算", gen: function () {
+      var d = sd(), a, b;
+      if (chance(0.5)) { a = sameOrProp(d, 3); b = sameOrProp(d, 3); if (a.n + b.n !== d) return null; return P([a, b], ["+"]); }
+      a = mix(d, 2, 5); b = chance(0.4) ? { w: 0, n: a.n, d: d } : { w: ri(1, a.w - 1), n: a.n, d: d };
+      return P([a, b], ["-"]); } },
+    { id: "s11", g: 4, name: "3つの分数の計算", long: true, gen: function () {
+      var d = sd(), t = [sameOrProp(d, 3), sameOrProp(d, 2), chance(0.6) ? prop(d) : mix(d, 1, 2)];
+      return P(t, [pick(["+", "-"]), pick(["+", "-"])]); } },
+    { id: "s12", g: 4, name: "□にあてはまる数", hole: true, gen: function () {
+      var d = sd(), a = sameOrProp(d, 3), b = sameOrProp(d, 3), p;
+      p = chance(0.5) ? P([a, b], ["+"]) : P([a, b], ["-"]);
+      p.hole = ri(0, 1); return p; } },
+
+    // ---- 5年：分母がちがう（通分） ----
+    { id: "d1", g: 5, name: "真分数のたし算", gen: function () {
+      var q = dpair(); return P([prop(q[0]), prop(q[1])], ["+"]); } },
+    { id: "d2", g: 5, name: "真分数のひき算", gen: function () {
+      var q = dpair(); return P([prop(q[0]), prop(q[1])], ["-"]); } },
+    { id: "d3", g: 5, name: "答えを約分する計算", needReduce: true, gen: function () {
+      var q = dpair(); return P([chance(0.7) ? prop(q[0]) : mix(q[0], 1, 3), prop(q[1])], [pick(["+", "-"])]); } },
+    { id: "d4", g: 5, name: "帯分数のたし算", gen: function () {
+      var q = dpair(), a = mix(q[0], 1, 4), b = chance(0.3) ? prop(q[1]) : mix(q[1], 1, 3);
+      return P(chance(0.5) ? [a, b] : [b, a], ["+"]); } },
+    { id: "d5", g: 5, name: "帯分数のひき算（くり下がりあり）", gen: function () {
+      var q = dpair(), a = mix(q[0], 1, 5), b = (a.w === 1 || chance(0.35)) ? prop(q[1]) : mix(q[1], 1, a.w - 1),
+          L = lcm(q[0], q[1]);
+      if (numAt(a, L) >= numAt(b, L)) return null; return P([a, b], ["-"]); } },
+    { id: "d6", g: 5, name: "仮分数をふくむ計算", gen: function () {
+      var q = dpair(), a = impr(q[0]), b = chance(0.5) ? impr(q[1]) : prop(q[1]);
+      if (chance(0.5)) return P(chance(0.5) ? [a, b] : [b, a], ["+"]); return P([a, b], ["-"]); } },
+    { id: "d7", g: 5, name: "3つの分数の計算", long: true, gen: function () {
+      var a = ri(2, D), b = ri(2, D), c = ri(2, D);
+      if ((a === b && b === c) || lcm(lcm(a, b), c) > Math.max(24, D * 3)) return null;
+      var t = [chance(0.5) ? mix(a, 1, 3) : prop(a), prop(b), prop(c)];
+      return P(t, [pick(["+", "-"]), pick(["+", "-"])]); } },
+    { id: "d8", g: 5, name: "□にあてはまる数", hole: true, gen: function () {
+      var q = dpair(), a = chance(0.5) ? prop(q[0]) : mix(q[0], 1, 3), b = prop(q[1]);
+      var p = chance(0.5) ? P([a, b], ["+"]) : P([a, b], ["-"]); p.hole = ri(0, 1); return p; } }
+  ];
+  var BY_ID = {}; PATTERNS.forEach(function (p) { BY_ID[p.id] = p; });
+
+  // 問題を仕上げる：途中も答えも0より大きいこと
+  function finalize(pat, p) {
+    if (!p) return null;
+    var acc = V(p.terms[0]);
+    for (var i = 0; i < p.ops.length; i++) {
+      var x = V(p.terms[i + 1]);
+      acc = p.ops[i] === "+" ? addR(acc, x) : subR(acc, x);
+      if (acc.n <= 0) return null;
+    }
+    p.result = acc;
+    if (pat.needReduce) {
+      var L = p.terms.reduce(function (m, t) { return lcm(m, t.d); }, 1);
+      if (acc.d === L) return null;  // 約分がいらないものはのぞく
+    }
+    p.answer = p.hole >= 0 ? V(p.terms[p.hole]) : acc;
+    p.long = !!pat.long;
+    return p;
+  }
+
+  function generateSheet(patIds, count, seed) {
+    rand = mulberry32(seed);
+    var out = [], seen = {}, guard = 0;
+    while (out.length < count && guard++ < 40000) {
+      var pat = BY_ID[pick(patIds)];
+      var p = finalize(pat, pat.gen());
+      if (!p) continue;
+      var key = JSON.stringify([p.terms, p.ops, p.hole]);
+      if (seen[key]) continue;
+      seen[key] = 1; out.push(p);
+    }
+    return out;
+  }
+
+  // ================= 表示 =================
+  function fracHTML(n, d) { return '<span class="frac"><span class="nu">' + n + '</span><span class="de">' + d + '</span></span>'; }
+  function opdHTML(o) {
+    if (o.n === 0) return '<span class="int">' + o.w + '</span>';
+    if (o.w > 0) return '<span class="mixed"><span class="w">' + o.w + '</span>' + fracHTML(o.n, o.d) + '</span>';
+    return fracHTML(o.n, o.d);
+  }
+  function ansHTML(r, fmt) {
+    if (r.d === 1) return '<span class="int">' + r.n + '</span>';
+    if (r.n < r.d || fmt === "improper") return fracHTML(r.n, r.d);
+    return opdHTML(fromR(r));
+  }
+  function altHTML(r, fmt) {
+    if (r.d === 1 || r.n < r.d) return "";
+    return '<span class="alt">(' + ansHTML(r, fmt === "mixed" ? "improper" : "mixed") + ')</span>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var OPS = { "+": "＋", "-": "－" };
+
+  function problemHTML(p, no) {
+    var h = '<div class="q' + (p.long ? " long" : "") + '"><span class="no">(' + no + ')</span>';
+    p.terms.forEach(function (t, i) {
+      if (i > 0) h += '<span class="op">' + OPS[p.ops[i - 1]] + '</span>';
+      h += i === p.hole ? '<span class="box"></span>' : opdHTML(t);
+    });
+    h += '<span class="op">＝</span>';
+    if (p.hole >= 0) h += opdHTML(fromR(p.result));
+    return h + '</div>';
+  }
+
+  var PER_PAGE = 25;
+  function sheetHTML(sh, cfg) {
+    var probs = sh.problems, total = probs.length, pages = Math.ceil(total / PER_PAGE), html = "";
+    var note = cfg.fmt === "mixed" ? "答えは約分して、1より大きいときは帯分数で書きましょう。" : "答えは約分して、仮分数（または整数）で書きましょう。";
+    for (var p = 0; p < pages; p++) {
+      var slice = probs.slice(p * PER_PAGE, (p + 1) * PER_PAGE);
+      var rows = Math.max(8, Math.ceil(Math.min(PER_PAGE, total) / 2));
+      html += '<section class="page">';
+      if (p === 0) {
+        html += '<div class="head"><div class="title">' + esc(cfg.title) + '</div>' +
+          '<div class="pattern">' + esc(sh.label) + '</div>' +
+          '<div class="sub"><div class="meta">' + note + '<br>プリント番号 ' + sh.no + '</div>' +
+          '<div class="fields"><div class="field">月　日</div><div class="field">名前 <span style="width:42mm">&nbsp;</span></div>' +
+          '<div class="field"><span style="width:12mm">&nbsp;</span> / ' + total + '</div></div></div></div>';
+      } else {
+        html += '<div class="head small"><div class="title">' + esc(cfg.title) + '（' + (p + 1) + '/' + pages + '）</div>' +
+          '<div class="pattern">' + esc(sh.label) + '</div></div>';
+      }
+      html += '<div class="grid" style="grid-template-rows:repeat(' + rows + ',1fr)">';
+      slice.forEach(function (q, i) { html += problemHTML(q, p * PER_PAGE + i + 1); });
+      html += '</div></section>';
+    }
+    return html;
+  }
+  function answerHTML(sh, cfg) {
+    var html = "", APER = 50;
+    for (var ap = 0; ap < Math.ceil(sh.problems.length / APER); ap++) {
+      html += '<section class="page"><div class="head small"><div class="title">' + esc(cfg.title) + '　答え</div>' +
+        '<div class="pattern">' + esc(sh.label) + '</div>' +
+        '<div class="sub"><div class="meta">プリント番号 ' + sh.no + '　（かっこ内はもう一つの書き方）</div></div></div><div class="ans-grid">';
+      sh.problems.slice(ap * APER, (ap + 1) * APER).forEach(function (q, i) {
+        html += '<div class="a"><span class="no">(' + (ap * APER + i + 1) + ')</span><span class="val">' +
+          ansHTML(q.answer, cfg.fmt) + '</span>' + altHTML(q.answer, cfg.fmt) + '</div>';
+      });
+      html += '</div></section>';
+    }
+    return html;
+  }
+  function patLabel(ids) {
+    if (ids.length === 1) { var p = BY_ID[ids[0]]; return (p.g === 4 ? "分母が同じ：" : "分母がちがう：") + p.name; }
+    var g4 = PATTERNS.filter(function (p) { return p.g === 4; }).map(function (p) { return p.id; });
+    var g5 = PATTERNS.filter(function (p) { return p.g === 5; }).map(function (p) { return p.id; });
+    var has = function (list) { return list.every(function (id) { return ids.indexOf(id) >= 0; }); };
+    if (has(g4) && has(g5)) return "まとめ（ぜんぶのパターン）";
+    if (has(g4) && ids.length === g4.length) return "分母が同じ分数のまとめ";
+    if (has(g5) && ids.length === g5.length) return "分母がちがう分数のまとめ";
+    return "まとめ（" + ids.length + "つのパターン）";
+  }
+
+  // ================= 組み立て =================
+  function buildSheets(cfg) {
+    D = cfg.dmax;
+    var list = [], n = 0;
+    function add(ids) {
+      n++;
+      var seed = (cfg.seed * 31 + n * 7919) >>> 0;
+      list.push({ no: cfg.seed + "-" + n, label: patLabel(ids), problems: generateSheet(ids, cfg.count, seed) });
+    }
+    if (cfg.mode === "split") {
+      cfg.pats.forEach(function (id) { for (var i = 0; i < cfg.sheets; i++) add([id]); });
+    } else {
+      for (var i = 0; i < cfg.sheets; i++) add(cfg.pats);
+    }
+    return list;
+  }
+
+  function render(cfg) {
+    var msg = $("msg"), status = $("status");
+    msg.textContent = "";
+    if (!cfg.pats.length) { msg.textContent = "　※ パターンを1つ以上えらんでください。"; return; }
+    var sheets = buildSheets(cfg), html = "", short = [];
+    sheets.forEach(function (sh) {
+      if (sh.problems.length < cfg.count) short.push(sh.label + "（" + sh.problems.length + "問）");
+      html += sheetHTML(sh, cfg);
+      if (cfg.ans === "each") html += answerHTML(sh, cfg);
+    });
+    if (cfg.ans === "end") sheets.forEach(function (sh) { html += answerHTML(sh, cfg); });
+    $("sheets-out").innerHTML = html;
+    if (short.length) msg.textContent = "　※ 条件がせまく問題数が足りないプリントがあります：" + short.join("、") + "。分母の最大を大きくすると増えます。";
+    var pages = document.querySelectorAll("#sheets-out .page").length;
+    status.textContent = "プリント " + sheets.length + " 枚（全部で " + pages + " ページ）を作りました。";
+    document.title = cfg.title + "（プリント番号 " + cfg.seed + "）";
+    try { history.replaceState(null, "", toQuery(cfg)); } catch (e) { /* ファイルを直接開いたとき */ }
+  }
+
+  // ================= 設定パネル =================
+  function $(id) { return document.getElementById(id); }
+  function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
+  function setRadio(name, v) { var el = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (el) el.checked = true; }
+
+  (function buildPatternUI() {
+    var html = "";
+    [[4, "4年：分母が同じ分数"], [5, "5年：分母がちがう分数（通分）"]].forEach(function (g) {
+      html += "<fieldset><legend>" + g[1] + "</legend>";
+      PATTERNS.filter(function (p) { return p.g === g[0]; }).forEach(function (p) {
+        html += '<label><input type="checkbox" class="pat" value="' + p.id + '"> ' + p.name + '</label>';
+      });
+      html += "</fieldset>";
+    });
+    $("patterns").innerHTML = html;
+  })();
+  function setPats(ids) { document.querySelectorAll(".pat").forEach(function (c) { c.checked = ids.indexOf(c.value) >= 0; }); }
+  function getPats() { return Array.prototype.filter.call(document.querySelectorAll(".pat"), function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+  function idsOf(g) { return PATTERNS.filter(function (p) { return !g || p.g === g; }).map(function (p) { return p.id; }); }
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-preset");
+      setPats(v === "g4" ? idsOf(4) : v === "g5" ? idsOf(5) : v === "all" ? idsOf() : []);
+    });
+  });
+
+  function clamp(v, lo, hi, def) { v = parseInt(v, 10); return isNaN(v) ? def : Math.max(lo, Math.min(hi, v)); }
+  function readForm(seed) {
+    return {
+      seed: seed, pats: getPats(), mode: radio("mode"),
+      sheets: clamp($("sheets").value, 1, 30, 1), count: clamp($("count").value, 10, 100, 50),
+      dmax: clamp($("dmax").value, 4, 20, 10), title: $("title").value || "分数のたし算・ひき算",
+      fmt: radio("fmt"), ans: radio("ans")
+    };
+  }
+  function writeForm(c) {
+    setPats(c.pats); setRadio("mode", c.mode); setRadio("fmt", c.fmt); setRadio("ans", c.ans);
+    $("sheets").value = c.sheets; $("count").value = c.count; $("dmax").value = c.dmax; $("title").value = c.title;
+  }
+  function toQuery(c) {
+    var p = new URLSearchParams();
+    p.set("seed", c.seed); p.set("p", c.pats.join(".")); p.set("mode", c.mode); p.set("sheets", c.sheets);
+    p.set("n", c.count); p.set("dmax", c.dmax); p.set("fmt", c.fmt); p.set("ans", c.ans); p.set("title", c.title);
+    return "?" + p.toString();
+  }
+  function fromQuery() {
+    var p = new URLSearchParams(location.search);
+    if (!p.get("seed")) return null;
+    var pats = (p.get("p") || "").split(".").filter(function (id) { return BY_ID[id]; });
+    if (p.get("p") === "all") pats = idsOf();
+    return {
+      seed: clamp(p.get("seed"), 1, 999999999, newSeed()), pats: pats.length ? pats : idsOf(),
+      mode: p.get("mode") === "split" ? "split" : "mix", sheets: clamp(p.get("sheets"), 1, 30, 1),
+      count: clamp(p.get("n"), 10, 100, 50), dmax: clamp(p.get("dmax"), 4, 20, 10),
+      fmt: p.get("fmt") === "improper" ? "improper" : "mixed",
+      ans: ["each", "end", "none"].indexOf(p.get("ans")) >= 0 ? p.get("ans") : "each",
+      title: p.get("title") || "分数のたし算・ひき算"
+    };
+  }
+  function newSeed() { return 1000 + Math.floor(Math.random() * 899000); }
+
+  $("btn-new").addEventListener("click", function () { render(readForm(newSeed())); });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+
+  var initial = fromQuery();
+  if (initial) writeForm(initial);
+  else setPats(idsOf());
+  render(initial || readForm(newSeed()));
+
+  // 検算・自動テスト用
+  window.__fractionPrint = { PATTERNS: PATTERNS, buildSheets: buildSheets, V: V };
+})();
+</script>
+</body>
+</html>
