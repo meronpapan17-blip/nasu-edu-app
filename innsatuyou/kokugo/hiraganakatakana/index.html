@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひらがな・カタカナ練習プリント</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく元気、先生と保護者がすぐ使える道具
+   IDEA: 学習帳の表紙と、机の上に並べたプリントの束
+   PICTURE: 実際に印刷されるプリントのプレビューそのもの
+   COLOUR and TYPE: ひまわり黄の帯、紺のインク、赤ペンのはなまる / Zen Maru Gothic と Klee One
+   LAYOUT: 左に設定、右にプリントの束。狭い画面では帯→プリント→設定 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181e);--ink:light-dark(#1f2a44,#eef1f6);--sub:light-dark(#5b667c,#a9b2c2);--band:#ffc83d;--red:#e5463a;--panel:light-dark(#f4f6f9,#1d2129);--line:light-dark(#d9dee6,#343b48);--desk:light-dark(#e7eaf0,#0f1216);--chip:light-dark(#fff,#262b35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#1f2a44;padding:20px max(4vw,16px) 18px;display:flex;align-items:center;gap:18px}
+.top h1{margin:0;font-size:clamp(28px,4.4vw,40px);line-height:1.1;font-weight:700;text-wrap:balance}
+.top p{margin:6px 0 0;font-size:16px}
+.top svg{flex:none;width:72px;height:72px}
+.top h1{word-break:keep-all}
+@media(max-width:600px){.top{gap:12px;padding:16px}.top svg{width:48px;height:48px}.top h1{font-size:26px}.top p{font-size:14px}}
+</style>
+<header class="top">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#e5463a" stroke-width="5" stroke-linecap="round"><g id="pt"><path d="M0-30a14 14 0 1 1 18 8"/></g><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/><path d="M2 0a3 3 0 1 1-4-3a8 8 0 1 1-6 10a14 14 0 1 1 22 6"/></g></svg>
+  <div><h1>ひらがな・カタカナ れんしゅうプリント</h1><p>しゅるいを えらんで、なんまいでも。PDFにして まとめて いんさつ。</p></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);align-items:start}
+.ctl{position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
+.sec{padding:16px 20px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:16px;margin:0 0 10px;font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:15px}
+.row>span{flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{cursor:pointer}
+.seg input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip);font-size:15px}
+.seg input:checked+span{background:#1f2a44;border-color:#1f2a44;color:#fff}
+.seg input:focus-visible+span,.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.modes span{min-height:44px;font-weight:700}
+.grp{font-size:13px;color:var(--sub);margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:2px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--chip);font-size:17px;cursor:pointer}
+.chip input:checked+span{background:var(--band);border-color:#d9a215;color:#1f2a44;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{min-height:40px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--sub)}
+input[type=range]{width:150px;accent-color:var(--red)}
+input[type=checkbox].ck{width:22px;height:22px;accent-color:var(--red)}
+input[type=text],input[type=number],textarea,select{font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip);padding:8px 10px}
+input[type=number]{width:84px}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.5}
+.tt{width:100%}
+.note{font-size:13px;color:var(--sub);margin:6px 0 0}
+.act{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:14px 20px;display:grid;gap:8px}
+.go{min-height:52px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.go.alt{background:#1f2a44}
+.go:disabled{opacity:.6;cursor:progress}
+#msg{font-size:14px;min-height:1.5em}
+#msg a{color:var(--red);font-weight:700}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+<aside class="ctl" id="ctl">
+  <div class="sec">
+    <h2>れんしゅうする もじ</h2>
+    <div class="seg modes" style="margin-bottom:16px">
+      <label><input type="radio" name="sc" data-k="sc" value="hira"><span>ひらがな</span></label>
+      <label><input type="radio" name="sc" data-k="sc" value="kata"><span>カタカナ</span></label>
+    </div>
+    <h2>つくるプリント</h2>
+    <div class="seg modes">
+      <label><input type="radio" name="mode" data-k="mode" value="trace"><span>なぞりがき</span></label>
+      <label><input type="radio" name="mode" data-k="mode" value="word"><span>ことば</span></label>
+      <label><input type="radio" name="mode" data-k="mode" value="test"><span>テスト</span></label>
+      <label><input type="radio" name="mode" data-k="mode" value="chart"><span>50おん表</span></label>
+      <label><input type="radio" name="mode" data-k="mode" value="free"><span>じゆう入力</span></label>
+    </div>
+    <p class="note" id="mdesc"></p>
+  </div>
+
+  <div class="sec" data-m="trace word test chart">
+    <h2>もじを えらぶ</h2>
+    <div id="chips"></div>
+    <div class="quick">
+      <button class="btn" data-q="清音">清音ぜんぶ</button>
+      <button class="btn" data-q="濁音">濁音・半濁音</button>
+      <button class="btn" data-q="拗音">拗音ぜんぶ</button>
+      <button class="btn" data-q="all">ぜんぶ</button>
+      <button class="btn" data-q="none">クリア</button>
+    </div>
+  </div>
+
+  <div class="sec" data-m="free">
+    <h2>れんしゅうする ことば</h2>
+    <textarea data-k="ft" aria-label="れんしゅうすることば（1行に1つ）"></textarea>
+    <p class="note">1行に1つ。おなまえや、すきな ことばを いれてね（漢字もOK）。</p>
+  </div>
+
+  <div class="sec">
+    <h2>れんしゅうの しかた</h2>
+    <div class="row" data-m="trace word free"><span>なぞる かいすう</span><span><input type="range" min="0" max="8" data-k="tr"> <b id="trv"></b></span></div>
+    <div class="row" data-m="trace word free"><span>1つの もじの ぎょうすう</span>
+      <div class="seg"><label><input type="radio" name="lpu" data-k="lpu" value="1"><span>1</span></label><label><input type="radio" name="lpu" data-k="lpu" value="2"><span>2</span></label><label><input type="radio" name="lpu" data-k="lpu" value="3"><span>3</span></label></div></div>
+    <label class="row" data-m="trace"><span>画数（かくすう）を表示</span><input type="checkbox" class="ck" data-k="stk"></label>
+    <label class="row" data-m="trace word"><span>行ごとに ページを かえる</span><input type="checkbox" class="ck" data-k="pb"></label>
+    <label class="row" data-m="test"><span>もんだいの じゅんばんを まぜる</span><input type="checkbox" class="ck" data-k="shuf"></label>
+    <div class="row" data-m="test"><span>もんだいの かず（0＝ぜんぶ）</span><input type="number" min="0" max="200" data-k="qn"></div>
+    <label class="row" data-m="test"><span>1もじめを うすく ヒント</span><input type="checkbox" class="ck" data-k="hint"></label>
+    <div class="row" data-m="chart"><span>あなうめの わりあい</span><span><input type="range" min="0" max="100" step="10" data-k="br"> <b id="brv"></b></span></div>
+    <label class="row" data-m="chart"><span>見本を うすくして なぞる</span><input type="checkbox" class="ck" data-k="faint"></label>
+    <label class="row" data-m="test chart"><span>こたえの ページを つける</span><input type="checkbox" class="ck" data-k="answers"></label>
+    <label class="row" data-m="test chart"><span>1まいずつ ちがう もんだいに</span><input type="checkbox" class="ck" data-k="vary"></label>
+    <div class="quick" data-m="test chart"><button class="btn" id="reseed">もんだいを いれかえる</button></div>
+    <div class="row"><span>なぞり文字の こさ</span><span><input type="range" min="10" max="60" step="5" data-k="alpha"> <b id="alv"></b></span></div>
+  </div>
+
+  <div class="sec">
+    <h2>かたち</h2>
+    <div class="row"><span>むき</span><div class="seg"><label><input type="radio" name="dir" data-k="dir" value="v"><span>たてがき</span></label><label><input type="radio" name="dir" data-k="dir" value="h"><span>よこがき</span></label></div></div>
+    <div class="row" data-m="trace word test free"><span>マスの おおきさ</span><div class="seg"><label><input type="radio" name="size" data-k="size" value="24"><span>大</span></label><label><input type="radio" name="size" data-k="size" value="18"><span>中</span></label><label><input type="radio" name="size" data-k="size" value="14"><span>小</span></label></div></div>
+    <div class="row"><span>じたい</span><div class="seg"><label><input type="radio" name="font" data-k="font" value="klee"><span>きょうかしょ風</span></label><label><input type="radio" name="font" data-k="font" value="maru"><span>まるもじ</span></label></div></div>
+    <label class="row"><span>十字の ほじょせん</span><input type="checkbox" class="ck" data-k="guide"></label>
+    <div class="row"><span>ようし</span><div class="seg"><label><input type="radio" name="paper" data-k="paper" value="A4"><span>A4</span></label><label><input type="radio" name="paper" data-k="paper" value="B5"><span>B5</span></label></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>ページの うえ</h2>
+    <input type="text" class="tt" data-k="title" aria-label="タイトル" maxlength="30">
+    <label class="row"><span>なまえ らん</span><input type="checkbox" class="ck" data-k="name"></label>
+    <label class="row"><span>ひづけ らん</span><input type="checkbox" class="ck" data-k="date"></label>
+    <label class="row"><span>はなまる らん</span><input type="checkbox" class="ck" data-k="hana"></label>
+  </div>
+
+  <div class="sec">
+    <h2>まいすう</h2>
+    <div class="row"><span>おなじ プリントを</span><span><input type="number" min="1" max="50" data-k="copies"> セット</span></div>
+    <div class="row"><span>ならべかた</span><div class="seg"><label><input type="radio" name="order" data-k="order" value="set"><span>セットごと</span></label><label><input type="radio" name="order" data-k="order" value="page"><span>ページごと</span></label></div></div>
+    <p class="note">セットごと＝1〜最後のページを くりかえし。ページごと＝1ページめを ○まい、2ページめを ○まい…（クラスで くばるとき べんり）。</p>
+  </div>
+
+  <div class="act">
+    <div id="sum" style="font-size:15px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="go" id="pr">いんさつする</button><button class="go alt" id="go">PDFを ほぞん</button></div>
+    <div id="msg" role="status"></div>
+  </div>
+</aside>
+
+<style>
+.pv{background:var(--desk);min-height:100vh;padding:22px clamp(14px,3vw,36px) 40px}
+.pvh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pvh b{font-size:20px}
+.pvh span{font-size:14px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.sheet{position:relative;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 22px rgba(20,30,50,.12)}
+.sheet canvas{display:block;width:100%;height:100%}
+.sheet i{position:absolute;bottom:-20px;left:0;font-style:normal;font-size:13px;color:var(--sub)}
+.empty{padding:60px 20px;text-align:center;color:var(--sub);font-size:17px}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .pv{order:-1;min-height:0;padding-bottom:34px}
+  .ctl{position:static;max-height:none;border-right:0}
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:22px}
+  .sheet{flex:none;width:min(78vw,360px);scroll-snap-align:start}
+}
+</style>
+<section class="pv" aria-label="プレビュー">
+  <div class="pvh"><b id="pvt">プレビュー</b><span id="pvn"></span></div>
+  <div class="grid" id="grid"></div>
+</section>
+</main>
+<div id="pa"></div>
+<style id="pagestyle"></style>
+<style>#pa{display:none}@media print{body>*:not(#pa){display:none!important}body{background:#fff}#pa{display:block}#pa img{display:block;margin:0}#pa img:not(:last-child){break-after:page}}</style>
+
+<script>
+{
+const ROWDEF=[
+['a','清音','あ行','あいうえお'],['ka','清音','か行','かきくけこ'],['sa','清音','さ行','さしすせそ'],['ta','清音','た行','たちつてと'],['na','清音','な行','なにぬねの'],['ha','清音','は行','はひふへほ'],['ma','清音','ま行','まみむめも'],['ya','清音','や行','や_ゆ_よ'],['ra','清音','ら行','らりるれろ'],['wa','清音','わ行','わ___を'],['n','清音','ん','ん'],
+['ga','濁音','が行','がぎぐげご'],['za','濁音','ざ行','ざじずぜぞ'],['da','濁音','だ行','だぢづでど'],['ba','濁音','ば行','ばびぶべぼ'],['pa','濁音','ぱ行','ぱぴぷぺぽ'],
+['kya','拗音','','きゃ,きゅ,きょ'],['sha','拗音','','しゃ,しゅ,しょ'],['cha','拗音','','ちゃ,ちゅ,ちょ'],['nya','拗音','','にゃ,にゅ,にょ'],['hya','拗音','','ひゃ,ひゅ,ひょ'],['mya','拗音','','みゃ,みゅ,みょ'],['rya','拗音','','りゃ,りゅ,りょ'],['gya','拗音','','ぎゃ,ぎゅ,ぎょ'],['ja','拗音','','じゃ,じゅ,じょ'],['bya','拗音','','びゃ,びゅ,びょ'],['pya','拗音','','ぴゃ,ぴゅ,ぴょ']];
+const toK=t=>t.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+const mkRows=f=>ROWDEF.map(([id,g,name,u])=>{const slots=(u.includes(',')?u.split(','):[...u]).map(x=>x==='_'?null:x);const units=slots.filter(Boolean);return{id,g,name:name||units.join('・'),chip:name||units.join(''),slots,units}}).map(r=>f?{...r,name:toK(r.name),chip:toK(r.chip),slots:r.slots.map(x=>x&&toK(x)),units:r.units.map(toK)}:r);
+const ROWS_H=mkRows(0),ROWS_K=mkRows(1);let ROWS=ROWS_H;
+const GROUPS=[['清音','清音（せいおん）'],['濁音','濁音・半濁音'],['拗音','拗音（ようおん）']];
+const WORDS_H={},WORDS_K={};let WORDS=WORDS_H;
+const addW=(M,str)=>str.split(' ').forEach(s=>{const[k,v]=s.split(':');const m=v.match(/^([ぁ-ゖァ-ヺー]+)(.+)$/u);M[k]={w:m[1],e:m[2]}});
+('あ:あり🐜 い:いぬ🐶 う:うし🐄 え:えんぴつ✏️ お:おにぎり🍙 か:かめ🐢 き:きつね🦊 く:くま🐻 け:けいと🧶 こ:こあら🐨 さ:さかな🐟 し:しか🦌 す:すいか🍉 せ:せっけん🧼 そ:そり🛷 た:たこ🐙 ち:ちず🗺️ つ:つき🌙 て:てがみ✉️ と:とけい⏰ な:なす🍆 に:にんじん🥕 ぬ:ぬいぐるみ🧸 ね:ねこ🐱 の:のこぎり🪚 は:はさみ✂️ ひ:ひよこ🐤 ふ:ふね🚢 へ:へび🐍 ほ:ほし⭐ ま:まんげつ🌕 み:みかん🍊 む:むし🐛 め:めがね👓 も:もも🍑 や:やま⛰️ ゆ:ゆき❄️ よ:よっと⛵ ら:らっぱ🎺 り:りんご🍎 る:くるま🚗 れ:れもん🍋 ろ:ろけっと🚀 わ:わに🐊 を:ほんをよむ📖 ん:きりん🦒 '+
+'が:がっこう🏫 ぎ:うさぎ🐰 ぐ:どんぐり🌰 げ:とかげ🦎 ご:ごりら🦍 ざ:ざりがに🦞 じ:じてんしゃ🚲 ず:ずぼん👖 ぜ:かぜ🌬️ ぞ:ぞう🐘 だ:だんご🍡 づ:みかづき🌙 で:でんわ☎️ ど:ぶどう🍇 ば:ばなな🍌 び:えび🦐 ぶ:ぶた🐷 べ:べんとう🍱 ぼ:ぼうし🧢 ぱ:ぱん🍞 ぴ:ぴあの🎹 ぷ:ぷりん🍮 ぺ:ぺんぎん🐧 ぽ:ぽすと📮 '+
+'きゃ:きゃべつ🥬 きゅ:きゅうり🥒 きょ:きょうりゅう🦕 しゃ:しゃつ👕 しゅ:しゅくだい📝 しょ:しょうぼうしゃ🚒 ちゃ:おちゃ🍵 ちゅ:ちゅうしゃ💉 ちょ:ちょうちょ🦋 にゅ:ぎゅうにゅう🥛 ひゃ:ひゃく💯 ひょ:ひょう🐆 りゅ:りゅっくさっく🎒 りょ:りょうり🍳 ぎゅ:ぎゅうにゅう🥛 ぎょ:きんぎょ🐠 じゃ:じゃがいも🥔 じゅ:じゅーす🧃 じょ:じょうぎ📏 びょ:びょういん🏥')
+.replace(/^/,'').split(' ').forEach(s=>{const[k,v]=s.split(':');const m=v.match(/^([ぁ-ゖー]+)(.+)$/u);WORDS_H[k]={w:m[1],e:m[2]}});
+addW(WORDS_K,'ア:アイス🍦 イ:イルカ🐬 ウ:ウインナー🌭 エ:エレベーター🛗 オ:オレンジ🍊 カ:カメラ📷 キ:キウイ🥝 ク:クッキー🍪 ケ:ケーキ🍰 コ:コアラ🐨 サ:サッカー⚽ シ:シマウマ🦓 ス:スプーン🥄 セ:セーター🧥 ソ:ソックス🧦 タ:タクシー🚕 チ:チキン🍗 ツ:ツリー🎄 テ:テレビ📺 ト:トマト🍅 ナ:ナッツ🥜 ニ:テニス🎾 ヌ:カヌー🛶 ネ:ネクタイ👔 ノ:ノート📓 ハ:ハンバーガー🍔 ヒ:コーヒー☕ フ:フォーク🍴 ヘ:ヘリコプター🚁 ホ:ホットケーキ🥞 マ:マスク😷 ミ:ミルク🥛 ム:ハムスター🐹 メ:メロン🍈 モ:モノレール🚝 ヤ:ヤシ🌴 ユ:ユニコーン🦄 ヨ:ヨット⛵ ラ:ラーメン🍜 リ:リボン🎀 ル:ルビー💎 レ:レモン🍋 ロ:ロボット🤖 ワ:ワッフル🧇 ン:ライオン🦁 '+
+'ガ:ガソリン⛽ ギ:ギター🎸 グ:ハンドバッグ👜 ゲ:ゲーム🎮 ゴ:ゴリラ🦍 ザ:ピザ🍕 ジ:ジーンズ👖 ズ:チーズ🧀 ゼ:ゼブラ🦓 ゾ:ゾンビ🧟 ダ:ダンス💃 デ:デパート🏬 ド:ドーナツ🍩 バ:バナナ🍌 ビ:ビル🏢 ブ:ブーツ👢 ベ:ベッド🛏️ ボ:ボート🚣 パ:パン🍞 ピ:ピアノ🎹 プ:プリン🍮 ペ:ペンギン🐧 ポ:ポテト🍟 '+
+'キャ:キャンディ🍬 キュ:バーベキュー🍖 シャ:シャツ👕 シュ:シューズ👟 ショ:ショートケーキ🍰 チャ:チャイム🔔 チュ:チューリップ🌷 チョ:チョコレート🍫 ニュ:ニュース📰 ミュ:ミュージック🎵 リュ:リュック🎒 ギョ:ギョーザ🥟 ジャ:ジャム🍯 ジュ:ジュース🧃 ジョ:ジョギング🏃');
+const STK={};[...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'].forEach((c,i)=>STK[c]=+'3222334132312314211243221314143232332222121231'[i]);
+[...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'].forEach((c,i)=>STK[c]=+'2233323232332223333222241221142322322322213232'[i]);
+const strokes=c=>{const d=c.normalize('NFD');let n=STK[d[0]]||0;if(d.includes('゙'))n+=2;if(d.includes('゚'))n+=1;return n};
+const SMALL='ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ';
+const MDESC={trace:'見本 → なぞり → じぶんで かく。1もじずつ れんしゅう。',word:'絵と ことばで れんしゅう。えらんだ もじの ことばが でます。',test:'絵を見て ことばを かく テスト。こたえの ページも つけられます。',chart:'えらんだ 行で 50おん表。あなうめ や なぞり表 に できます。',free:'おなまえ や すきな ことばを じゆうに いれて れんしゅう。'};
+const DEF={sc:'hira',mode:'trace',rows:['a'],dir:'v',size:'18',guide:true,font:'klee',alpha:30,paper:'A4',title:'ひらがなの れんしゅう',name:true,date:true,hana:true,copies:1,order:'set',tr:3,lpu:'1',stk:true,pb:true,shuf:true,qn:0,hint:false,br:40,faint:false,answers:true,vary:true,ft:'なまえ\nありがとう\nおはようございます',seed:7};
+const KEY='hiragana-print-v1';
+let S={...DEF};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const setSc=()=>{ROWS=S.sc==='kata'?ROWS_K:ROWS_H;WORDS=S.sc==='kata'?WORDS_K:WORDS_H};setSc();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FF=()=>S.font==='maru'?'"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif':'"Klee One","Hiragino Mincho ProN","Yu Mincho",serif';
+const HF='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif';
+const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const selRows=()=>ROWS.filter(r=>S.rows.includes(r.id));
+const isRand=()=>(S.mode==='test'&&S.shuf)||(S.mode==='chart'&&S.br>0);
+
+/* ---------- geometry & content ---------- */
+function geo(){
+  const[W,H]=S.paper==='B5'?[182,257]:[210,297];
+  const M=11,hh=(S.name||S.date)?30:21,ft=7,v=S.dir==='v';
+  const x0=M,y0=M+hh,cw=W-2*M,ch=H-2*M-hh-ft;
+  const along=v?ch:cw,across=v?cw:ch;
+  let s=+S.size;
+  if(S.mode==='chart'){const rs=selRows();const L=Math.max(5,...rs.map(r=>r.slots.reduce((a,u)=>a+(u?[...u].length:1),0)));const N=Math.max(1,rs.length);s=Math.max(11,Math.min(24,along/L,across/(N*1.25-.25)))}
+  const g=s*(S.mode==='chart'?.25:S.mode==='test'?.45:.3);
+  const n=Math.floor(along/s+1e-6),m=Math.max(1,Math.floor((across+g)/(s+g)+1e-6));
+  return{W,H,M,hh,x0,y0,cw,ch,s,g,n,m,v,offA:(along-n*s)/2,offX:(across-(m*s+(m-1)*g))/2};
+}
+const pos=(D,i,j)=>D.v?[D.x0+D.cw-D.offX-(i+1)*D.s-i*D.g,D.y0+D.offA+j*D.s]:[D.x0+D.offA+j*D.s,D.y0+D.offX+i*(D.s+D.g)];
+const fill=(l,n)=>{while(l.length<n)l.push({t:'blank'});l.length=Math.min(l.length,n);return l};
+function practice(cs,n,stk,emo){
+  const len=cs.length,out=[],pre=emo?[{t:'pic',e:emo}]:[];
+  const l1=[...pre,...cs.map(c=>({t:'model',c,k:stk&&S.stk&&len===1?strokes(c):0}))];
+  for(let i=0;i<S.tr&&l1.length+len<=n;i++)l1.push(...cs.map(c=>({t:'trace',c})));
+  out.push(fill(l1,n));
+  for(let r=1;r<+S.lpu;r++){const l=emo?[{t:'empty'}]:[];if(S.tr>0&&l.length+len<=n)l.push(...cs.map(c=>({t:'trace',c})));out.push(fill(l,n))}
+  return out;
+}
+function wordsOf(rs){const seen=new Set(),out=[];rs.forEach(r=>r.units.forEach(u=>{const w=WORDS[u];if(w&&!seen.has(w.w)){seen.add(w.w);out.push({...w,row:r.name})}}));return out}
+function pack(items,n,ans){
+  const lines=[];let cur=[],k=0;
+  const L=1+Math.max(1,...items.map(it=>[...it.w].length)),per=Math.max(1,Math.floor((n+1)/(L+1)));
+  items.forEach((it,q)=>{const cs=[...it.w];
+    if(k===per){lines.push(cur);cur=[];k=0}
+    if(k)cur.push({t:'empty'});
+    cur.push({t:'pic',e:it.e,num:q+1});
+    cs.forEach((c,i)=>cur.push(ans?{t:'answer',c}:S.hint&&i===0?{t:'trace',c}:{t:'blank'}));
+    for(let i=1+cs.length;i<L&&k<per-1;i++)cur.push({t:'empty'});k++});
+  if(cur.length)lines.push(cur);return lines;
+}
+function build(D,rng){
+  const rs=selRows(),lab=rs.length>3?rs[0].name+'〜'+rs[rs.length-1].name:rs.map(r=>r.name).join('・');
+  if(S.mode==='trace')return{blocks:rs.map(r=>({label:r.name,lines:r.units.flatMap(u=>practice([...u],D.n,true))}))};
+  if(S.mode==='word')return{blocks:rs.map(r=>({label:r.name,lines:wordsOf([r]).flatMap(w=>practice([...w.w],D.n,false,w.e))})).filter(b=>b.lines.length)};
+  if(S.mode==='free'){const lines=[];String(S.ft||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(t=>{const cs=[...t];for(let i=0;i<cs.length;i+=D.n)lines.push(...practice(cs.slice(i,i+D.n),D.n,false))});return{blocks:[{label:'じゆう',lines}]}}
+  if(S.mode==='test'){let it=wordsOf(rs);if(S.shuf)it=shuffle(it,rng);if(+S.qn>0)it=it.slice(0,+S.qn);return{blocks:[{label:lab,lines:pack(it,D.n,false)}],ans:[{label:'こたえ',lines:pack(it,D.n,true)}]}}
+  const q=[],a=[];
+  rs.forEach(r=>{const lq=[],la=[];r.slots.forEach(u=>{if(!u){lq.push({t:'empty'});la.push({t:'empty'});return}const b=rng()<S.br/100;[...u].forEach(c=>{lq.push(b?{t:'blank'}:{t:S.faint?'trace':'given',c});la.push(b?{t:'answer',c}:{t:'given',c})})});q.push(lq);a.push(la)});
+  return{blocks:[{label:lab,lines:q}],ans:S.br>0?[{label:'こたえ',lines:a}]:null};
+}
+function paginate(blocks,m,pb){
+  const pages=[];let cur=null;
+  for(const b of blocks){if(!cur||pb){cur={labels:[],lines:[]};pages.push(cur)}
+    for(const ln of b.lines){if(cur.lines.length>=m){cur={labels:[],lines:[]};pages.push(cur)}cur.lines.push(ln);if(!cur.labels.includes(b.label))cur.labels.push(b.label)}}
+  return pages.filter(p=>p.lines.length);
+}
+function buildDoc(D,seed){
+  const r=build(D,mul(seed));
+  const pages=paginate(r.blocks,D.m,S.pb&&(S.mode==='trace'||S.mode==='word'));
+  const ans=S.answers&&r.ans&&(S.mode==='test'||S.mode==='chart')?paginate(r.ans,D.m,false).map(p=>(p.ans=1,p)):[];
+  const all=[...pages,...ans];all.forEach((p,i)=>{p.no=i+1;p.tot=all.length});return all;
+}
+function sequence(D){
+  const N=Math.max(1,Math.min(50,+S.copies||1)),seq=[];
+  if(isRand()&&S.vary){for(let c=0;c<N;c++)buildDoc(D,S.seed+c).forEach((p,i)=>seq.push({p,key:c+'-'+i}))}
+  else{const d=buildDoc(D,S.seed);if(S.order==='page')d.forEach((p,i)=>{for(let c=0;c<N;c++)seq.push({p,key:'0-'+i})});else for(let c=0;c<N;c++)d.forEach((p,i)=>seq.push({p,key:'0-'+i}))}
+  return seq;
+}
+
+/* ---------- drawing (mm units) ---------- */
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function glyph(ctx,ch,cx,cy,fs,v){
+  ctx.font=`600 ${fs}px ${FF()}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.save();ctx.translate(cx,cy);
+  if(v&&SMALL.includes(ch))ctx.translate(fs*.15,-fs*.15);
+  if(v&&ch==='ー')ctx.rotate(Math.PI/2);
+  ctx.fillText(ch,0,fs*.02);ctx.restore();
+}
+function cell(ctx,c,x,y,s,v){
+  if(c.t==='empty')return;
+  if(c.t==='pic'){rr(ctx,x+.4,y+.4,s-.8,s-.8,s*.14);ctx.fillStyle='#f6f8fb';ctx.fill();ctx.lineWidth=.3;ctx.strokeStyle='#c4ccd8';ctx.stroke();
+    ctx.font=`${s*.6}px ${EF}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.fillText(c.e,x+s/2,y+s/2+s*.03);
+    if(c.num){const r=s*.12;ctx.beginPath();ctx.arc(x+r+.8,y+r+.8,r,0,7);ctx.fillStyle='#1f2a44';ctx.fill();ctx.fillStyle='#fff';ctx.font=`700 ${r*1.25}px ${HF}`;ctx.fillText(c.num,x+r+.8,y+r+.9)}return}
+  if(c.t==='model'){ctx.fillStyle='#fdecea';ctx.fillRect(x,y,s,s)}
+  if(S.guide){ctx.save();ctx.strokeStyle='#c3ccd8';ctx.lineWidth=.22;ctx.setLineDash([.9,.9]);ctx.beginPath();ctx.moveTo(x+s/2,y);ctx.lineTo(x+s/2,y+s);ctx.moveTo(x,y+s/2);ctx.lineTo(x+s,y+s/2);ctx.stroke();ctx.restore()}
+  ctx.strokeStyle='#7d8ba1';ctx.lineWidth=.3;ctx.strokeRect(x,y,s,s);
+  if(c.c){ctx.save();ctx.fillStyle=c.t==='answer'?'#e5463a':'#1d2333';if(c.t==='trace')ctx.globalAlpha=S.alpha/100;glyph(ctx,c.c,x+s/2,y+s/2,s*.8,v);ctx.restore()}
+  if(c.k){ctx.fillStyle='#e5463a';ctx.font=`700 ${s*.15}px ${HF}`;ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(c.k+'かく',x+.8,y+.7)}
+}
+function drawPage(ctx,D,pg,k){
+  ctx.setTransform(k,0,0,k,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,D.W,D.H);
+  const M=D.M,ink='#1d2333';ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.fillStyle=ink;
+  ctx.font=`700 6.6px ${HF}`;const title=S.title||'';ctx.fillText(title,M,M+7);
+  const tw=title?ctx.measureText(title).width+4:0;
+  const lab=pg.ans?'こたえ':pg.labels.length>3?pg.labels[0]+'〜'+pg.labels[pg.labels.length-1]:pg.labels.join('・');
+  if(lab){ctx.font=`700 4px ${HF}`;const lw=ctx.measureText(lab).width+6;rr(ctx,M+tw,M+1.7,lw,6.4,3.2);ctx.fillStyle=pg.ans?'#e5463a':'#ffc83d';ctx.fill();ctx.fillStyle=pg.ans?'#fff':ink;ctx.fillText(lab,M+tw+3,M+6.4)}
+  if(S.hana){ctx.save();ctx.strokeStyle='#e5463a';ctx.globalAlpha=.55;ctx.lineWidth=.35;ctx.setLineDash([1.2,1]);ctx.beginPath();ctx.arc(D.W-M-10,M+10,9.5,0,7);ctx.stroke();ctx.restore()}
+  const ly=M+20;ctx.font=`500 3.8px ${HF}`;ctx.fillStyle=ink;ctx.strokeStyle='#8a96a8';ctx.lineWidth=.3;
+  const ul=(a,b)=>{ctx.beginPath();ctx.moveTo(a,ly+1.6);ctx.lineTo(b,ly+1.6);ctx.stroke()};
+  let x=M;if(S.name){ctx.fillText('なまえ',x,ly);ul(x+13,x+80);x+=88}
+  if(S.date){ul(x,x+11);ctx.fillText('がつ',x+12,ly);ul(x+21,x+32);ctx.fillText('にち',x+33,ly)}
+  ctx.strokeStyle='#e3e7ee';ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(M,D.y0-3.5);ctx.lineTo(D.W-M,D.y0-3.5);ctx.stroke();
+  pg.lines.forEach((ln,i)=>ln.forEach((c,j)=>{const[x,y]=pos(D,i,j);cell(ctx,c,x,y,D.s,D.v)}));
+  ctx.fillStyle='#9aa3b2';ctx.font=`500 2.8px ${HF}`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(pg.no+' / '+pg.tot,D.W/2,D.H-M+1);
+}
+
+/* ---------- fonts ---------- */
+function allText(){return [...ROWS_H,...ROWS_K].map(r=>r.units.join('')).join('')+Object.values({...WORDS_H,...WORDS_K}).map(w=>w.w).join('')+'なまえがつにちこたえかく〜・0123456789/'+(S.title||'')+(S.ft||'')}
+let fontsP=null;
+const fontsReady=()=>{const t=allText();return Promise.all([`600 20px "Klee One"`,`500 20px "Zen Maru Gothic"`,`700 20px "Zen Maru Gothic"`].map(f=>document.fonts.load(f,t).catch(()=>{})))};
+
+/* ---------- UI ---------- */
+const chipsEl=$('#chips');
+const drawChips=()=>{chipsEl.innerHTML=GROUPS.map(([g,t])=>`<div class="grp">${t}</div><div class="chips">`+ROWS.filter(r=>r.g===g).map(r=>`<label class="chip"><input type="checkbox" value="${r.id}"><span>${r.chip}</span></label>`).join('')+'</div>').join('');syncChips()};
+const syncChips=()=>chipsEl.querySelectorAll('input').forEach(i=>i.checked=S.rows.includes(i.value));
+chipsEl.addEventListener('change',e=>{const v=e.target.value;S.rows=e.target.checked?[...S.rows,v]:S.rows.filter(x=>x!==v);S.rows=ROWS.map(r=>r.id).filter(id=>S.rows.includes(id));changed()});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;S.rows=q==='none'?[]:q==='all'?ROWS.map(r=>r.id):ROWS.filter(r=>r.g===q).map(r=>r.id);syncChips();changed()}));
+$('#reseed').addEventListener('click',()=>{S.seed=Math.floor(Math.random()*1e6);changed()});
+for(const el of document.querySelectorAll('[data-k]')){
+  const k=el.dataset.k;
+  if(el.type==='checkbox')el.checked=!!S[k];else if(el.type==='radio')el.checked=String(S[k])===el.value;else el.value=S[k];
+  el.addEventListener('input',()=>{if(el.type==='radio'&&!el.checked)return;S[k]=el.type==='checkbox'?el.checked:(el.type==='range'||el.type==='number')?+el.value:el.value;if(k==='sc'){const T={hira:'ひらがなの れんしゅう',kata:'カタカナの れんしゅう'};if(Object.values(T).includes(S.title)){S.title=T[S.sc];$('[data-k=title]').value=S.title}setSc();drawChips()}changed()});
+}
+drawChips();
+
+const grid=$('#grid');let D=null,docPages=[],timer=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){paint(e.target);io.unobserve(e.target)}}),{rootMargin:'300px'});
+function paint(sh){const pg=docPages[+sh.dataset.i];if(!pg)return;const cv=sh.querySelector('canvas');const w=sh.clientWidth||300;const dpr=Math.min(2,window.devicePixelRatio||1);const k=w*dpr/D.W;cv.width=Math.round(D.W*k);cv.height=Math.round(D.H*k);drawPage(cv.getContext('2d'),D,pg,k)}
+function changed(){save();ui();clearTimeout(timer);timer=setTimeout(render,120)}
+function ui(){
+  document.querySelectorAll('[data-m]').forEach(el=>el.hidden=!el.dataset.m.split(' ').includes(S.mode));
+  $('#mdesc').textContent=MDESC[S.mode];
+  $('#trv').textContent=S.tr+'かい';$('#brv').textContent=S.br+'%';$('#alv').textContent=S.alpha+'%';
+}
+function render(){
+  D=geo();docPages=buildDoc(D,S.seed);
+  const seq=sequence(D);
+  io.disconnect();
+  const MAX=24,show=docPages.slice(0,MAX);
+  $('#pvn').textContent=docPages.length?`1セット ${docPages.length}ページ`+(show.length<docPages.length?`（さいしょの${MAX}ページを表示）`:''):'';
+  $('#sum').innerHTML=docPages.length?`ぜんぶで <b style="font-size:20px">${seq.length}</b> ページ（${S.paper}）`:'もじを えらんでね';
+  $('#go').disabled=$('#pr').disabled=!docPages.length;
+  if(!docPages.length){grid.innerHTML=`<div class="empty">${S.mode==='free'?'ことばを いれると プリントが できます。':S.mode==='word'||S.mode==='test'?'えらんだ行に ことばが ありません。ほかの行も えらんでね。':'うえの「もじを えらぶ」から 行を えらんでね。'}</div>`;return}
+  grid.innerHTML=show.map((p,i)=>`<div class="sheet" data-i="${i}" style="aspect-ratio:${D.W}/${D.H}"><canvas></canvas><i>${p.no}${p.ans?'（こたえ）':''}</i></div>`).join('');
+  grid.querySelectorAll('.sheet').forEach(s=>io.observe(s));
+}
+ui();render();
+fontsReady().then(()=>render());
+
+/* ---------- PDF ---------- */
+const loadJs=src=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ng;document.head.appendChild(s)});
+const msg=$('#msg'),go=$('#go');
+go.addEventListener('click',async()=>{
+  go.disabled=true;msg.textContent='じゅんびしています…';
+  try{
+    if(!window.jspdf)await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    await fontsReady();
+    const Dp=geo(),seq=sequence(Dp);
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:[Dp.W,Dp.H],orientation:'portrait',compress:true});
+    const k=7,cv=document.createElement('canvas');cv.width=Math.round(Dp.W*k);cv.height=Math.round(Dp.H*k);const ctx=cv.getContext('2d');
+    const urls=new Map();
+    for(let i=0;i<seq.length;i++){
+      const{p,key}=seq[i];
+      if(i)pdf.addPage([Dp.W,Dp.H],'portrait');
+      if(!urls.has(key)){drawPage(ctx,Dp,p,k);urls.set(key,cv.toDataURL('image/jpeg',.9))}
+      pdf.addImage(urls.get(key),'JPEG',0,0,Dp.W,Dp.H,'p'+key,'FAST');
+      if(i%3===2){msg.textContent=`PDFを つくっています… ${i+1} / ${seq.length}`;await new Promise(r=>setTimeout(r,0))}
+    }
+    const blob=pdf.output('blob');
+    const nm={trace:'なぞりがき',word:'ことば',test:'テスト',chart:'50おん表',free:'じゆう'}[S.mode];
+    const lab=S.mode==='free'?'':'_'+(selRows().length>3?selRows()[0].chip+'から'+selRows().slice(-1)[0].chip:selRows().map(r=>r.chip).join('_'));
+    const fname=`${S.sc==='kata'?'カタカナ':'ひらがな'}_${nm}${lab}_${seq.length}ページ.pdf`.replace(/[\\/:*?"<>|]/g,'');
+    const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    msg.textContent=`できました！（${seq.length}ページ）`;
+  }catch(e){msg.textContent='PDFを つくれませんでした。もういちど ためしてね。'}
+  go.disabled=false;
+});
+const pr=$('#pr'),pa=$('#pa');let paUrls=[];
+pr.addEventListener('click',async()=>{
+  pr.disabled=go.disabled=true;msg.textContent='いんさつの じゅんびを しています…';
+  try{
+    await fontsReady();
+    const Dp=geo(),seq=sequence(Dp),k=7,cv=document.createElement('canvas');cv.width=Math.round(Dp.W*k);cv.height=Math.round(Dp.H*k);const ctx=cv.getContext('2d');
+    paUrls.forEach(u=>URL.revokeObjectURL(u));paUrls=[];pa.innerHTML='';
+    const urls=new Map();
+    for(let i=0;i<seq.length;i++){
+      const{p,key}=seq[i];
+      if(!urls.has(key)){drawPage(ctx,Dp,p,k);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const u=URL.createObjectURL(b);urls.set(key,u);paUrls.push(u)}
+      const img=new Image();img.src=urls.get(key);img.style.width=Dp.W+'mm';img.style.height=Dp.H+'mm';pa.append(img);
+      if(i%3===2){msg.textContent=`いんさつの じゅんび… ${i+1} / ${seq.length}`;await new Promise(r=>setTimeout(r,0))}
+    }
+    await Promise.all([...pa.querySelectorAll('img')].map(im=>im.decode().catch(()=>{})));
+    $('#pagestyle').textContent=`@page{size:${Dp.W}mm ${Dp.H}mm;margin:0}`;
+    msg.textContent=`${seq.length}ページを いんさつします。（ばいりつ100%・余白なし がおすすめ）`;
+    window.print();
+  }catch(e){msg.textContent='いんさつの じゅんびが できませんでした。PDFを ほぞんして いんさつしてね。'}
+  pr.disabled=go.disabled=false;
+});
+}
+
+</script>
+</body>
+</html>
