@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="小学校の学年に合わせた作文用紙（原稿用紙）を作ってPDFで印刷できる無料ツール">
+<meta name="description" content="小学校の学年に合わせた作文用紙（原稿用紙）を作って、その場で印刷できる無料ツール">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>作文用紙メーカー</title>
 <meta name="claude:search" content="小学校の学年に合わせた作文用紙（原稿用紙）を作って、PDFや画像で保存・印刷するツール。学年や絵日記、200字・400字のプリセットから選び、たて書き・横書き、マスの数や大きさ、線の色や太さ、十字の補助線、名前・日付・天気・題名・絵・先生のコメントのらんまで細かく決められる。">
@@ -31,7 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="in">
 <h1>作文用紙メーカー</h1>
-<p>学年に合わせた作文用紙を、マスの数から線の色、名前や絵のらんまで決めてPDFで印刷。 <a href="kanji.html">漢字テストはこちら</a></p>
+<p>学年に合わせた作文用紙を、マスの数から線の色、名前や絵のらんまで決めて、その場で印刷。 <a href="kanji.html">漢字テストはこちら</a></p>
 </div></header>
 
 <style>
@@ -91,6 +91,8 @@ input[type=color]{width:44px;height:44px;border:1.5px solid var(--line);border-r
 .fav button+button{padding:0 10px;color:var(--mut);border-left:1px solid var(--line)}
 .inl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .inl button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+#printArea{display:none}
+@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block!important}#printArea img{display:block;break-after:page;page-break-after:always}#printArea img:last-child{break-after:auto;page-break-after:auto}}
 </style>
 <div class="ctrl">
  <div class="quick"><button id="undo">↶ もどす</button><button id="redo">↷ やり直す</button><button id="reset">いまのプリセットに戻す</button></div>
@@ -162,8 +164,9 @@ input[type=color]{width:44px;height:44px;border:1.5px solid var(--line);border-r
 .bar .in{max-width:1320px;margin:auto;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
 #info{flex:1 1 0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer;font-size:16px}
-#png{background:var(--bg);border:1.5px solid var(--line)}
-#pdf{background:var(--acc);color:#fff;border:0}
+#png,#pdf{background:var(--bg);border:1.5px solid var(--line)}
+#prt{background:var(--acc);color:#fff;border:0;padding:0 24px!important}
+@media(max-width:420px){.bar .in>button{padding:0 12px}#prt{padding:0 18px!important}}
 .bar button:disabled{opacity:.6;cursor:wait}
 #msg{flex-basis:100%;font-size:13px;margin:0;color:var(--accInk)}
 #msg:empty{display:none}
@@ -173,7 +176,8 @@ input[type=color]{width:44px;height:44px;border:1.5px solid var(--line);border-r
 .ov .sc{overflow:auto;padding:0 12px 24px;display:grid;justify-items:center;align-content:start}
 .ov canvas{background:#fff;display:block}
 </style>
-<div class="bar"><div class="in"><span id="info"></span><button id="png">画像</button><button id="pdf">PDFで保存</button><p id="msg" role="status"></p></div></div>
+<div class="bar"><div class="in"><span id="info"></span><button id="png">画像</button><button id="pdf">PDF</button><button id="prt">印刷</button><p id="msg" role="status"></p></div></div>
+<div id="printArea" aria-hidden="true"></div><style id="pageSize">@page{size:297mm 210mm;margin:0}</style>
 <div class="ov" id="ov" hidden><div class="tb"><button id="ovz">2倍</button><button id="ovc">とじる</button></div><div class="sc" id="ovs"></div></div>
 
 <script>/* jsPDF 2.5.1 (MIT License, https://github.com/parallax/jsPDF) */
@@ -754,6 +758,25 @@ async function save(kind,btn){
 }
 $('#pdf').addEventListener('click',e=>save('pdf',e.currentTarget));
 $('#png').addEventListener('click',e=>save('png',e.currentTarget));
+const IN_CLAUDE=!!(window.claude&&typeof window.claude.use==='function');
+let printURLs=[];
+async function printNow(btn){
+ if(IN_CLAUDE){msg('claude.ai の画面からは直接印刷できないため、PDFを作ります。開いたPDFから印刷してください。');return save('pdf',$('#pdf'));}
+ const label=btn.textContent;btn.disabled=true;btn.textContent='準備中…';
+ try{await fontsReady(S.o);const p=build(S.o),n=S.o.pages,area=$('#printArea');area.textContent='';printURLs.forEach(u=>URL.revokeObjectURL(u));printURLs=[];
+  $('#pageSize').textContent=`@page{size:${p.w}mm ${p.h}mm;margin:0}`;
+  const cv=document.createElement('canvas'),K=9.45;cv.width=Math.round(p.w*K);cv.height=Math.round(p.h*K);const c=cv.getContext('2d');
+  for(let i=1;i<=n;i++){c.setTransform(cv.width/p.w,0,0,cv.height/p.h,0,0);p.draw(c,i,n);
+   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const u=URL.createObjectURL(blob);printURLs.push(u);
+   const img=new Image();img.src=u;img.alt='';img.style.width=p.w+'mm';img.style.height=(p.h-.5)+'mm';area.append(img);try{await img.decode();}catch(e){}
+   btn.textContent=`準備中 ${i}/${n}`;}
+  btn.disabled=false;btn.textContent=label;
+  window.print();
+ }catch(e){msg(`印刷の準備ができませんでした（${e.message||e}）`);}
+ finally{btn.disabled=false;btn.textContent=label;}
+}
+$('#prt').addEventListener('click',e=>printNow(e.currentTarget));
+
 let rw;const ro=new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(render,150);});ro.observe($('#stage'));
 renderFavs();sync();render();
 }
