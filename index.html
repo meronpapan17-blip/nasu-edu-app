@@ -3110,6 +3110,1228 @@
       }
     }
 
+    /* =========================================================
+       星ラボ デザイン v3（シンプル・かっこいい・見やすい）
+       ・色や形の きまりは ここの変数に まとめています
+    ========================================================= */
+    :root {
+      --bg: #f3f4fa;
+      --bg-2: #e9ebf5;
+      --card: #ffffff;
+      --ink: #1c1f3f;
+      --ink-2: #5c6185;
+      --line: #e4e6f1;
+      --accent: #4f4ad8;
+      --accent-2: #8b5cf6;
+      --accent-ink: #ffffff;
+      --soft: #eeedfd;
+      --good: #23a77a;
+      --gold: #ffc93c;
+      --night1: #14173f;
+      --night2: #272c78;
+      --night3: #4f55b5;
+      --radius: 22px;
+      --sh-1: 0 1px 2px rgba(25, 28, 70, .06), 0 4px 14px rgba(25, 28, 70, .06);
+      --sh-2: 0 2px 4px rgba(25, 28, 70, .06), 0 14px 34px rgba(25, 28, 70, .12);
+      --shadow: var(--sh-1);
+    }
+
+    body.theme-mori {
+      --bg: #f1f6f1;
+      --bg-2: #e3eee3;
+      --line: #dbe8db;
+      --accent: #2f8f5b;
+      --accent-2: #4fb37c;
+      --soft: #e5f3ea;
+      --ink: #1f2f25;
+      --ink-2: #566b5d;
+    }
+
+    body.theme-umi {
+      --bg: #f0f6fb;
+      --bg-2: #e1edf6;
+      --line: #d9e7f2;
+      --accent: #2d7fc1;
+      --accent-2: #3fa7d6;
+      --soft: #e3f0fa;
+      --ink: #1b2a3a;
+      --ink-2: #56697c;
+    }
+
+    body.theme-yoru {
+      --bg: #161a30;
+      --bg-2: #1f2440;
+      --card: #232948;
+      --ink: #eef0ff;
+      --ink-2: #aeb3d6;
+      --line: #333a62;
+      --accent: #9b97ff;
+      --accent-2: #c4a4ff;
+      --accent-ink: #14173f;
+      --soft: #2c3258;
+      --sh-1: 0 1px 2px rgba(0, 0, 0, .3);
+      --sh-2: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+
+    body.theme-kukkiri {
+      --bg: #fff;
+      --bg-2: #fff;
+      --card: #fff;
+      --ink: #000;
+      --ink-2: #111;
+      --line: #000;
+      --accent: #0038a8;
+      --accent-2: #0038a8;
+      --soft: #fff6b0;
+      --sh-1: none;
+      --sh-2: none;
+    }
+
+    body.theme-kukkiri .app,
+    body.theme-kukkiri .panel,
+    body.theme-kukkiri .step,
+    body.theme-kukkiri .tab,
+    body.theme-kukkiri .feel,
+    body.theme-kukkiri .tell {
+      border: 2px solid #000 !important;
+    }
+
+    body {
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      width: min(1180px, 100% - 40px);
+    }
+
+    html {
+      scroll-padding-top: 88px;
+    }
+
+    /* ---------- 共通パーツ ---------- */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--sh-1);
+    }
+
+    .btn {
+      min-height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+      letter-spacing: .05em;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(.98);
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .btn-sub {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: var(--sh-1);
+    }
+
+    .btn-good {
+      background: linear-gradient(135deg, #1fa776, #35c08e);
+      box-shadow: 0 6px 16px rgba(31, 167, 118, .3);
+    }
+
+    .btn-sm {
+      min-height: 42px;
+      border-radius: 12px;
+    }
+
+    .icon-btn {
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: none;
+      font-size: .88rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--soft);
+    }
+
+    .seg button,
+    .t-tabs button,
+    .theme-btn,
+    .mini,
+    .pick-btn,
+    .input {
+      border-width: 1px;
+    }
+
+    .seg button {
+      border-radius: 12px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ---------- ヘッダー ---------- */
+    .site-header {
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px) saturate(1.4);
+    }
+
+    .site-header .wrap {
+      min-height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      margin-right: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: none;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 4px;
+      margin: 0 auto;
+      padding: 4px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .main-nav a,
+    .bottom-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: .95rem;
+      color: var(--ink-2);
+      transition: background .15s, color .15s;
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    .main-nav a.on {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: var(--sh-1);
+    }
+
+    .nv-ic {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+    }
+
+    .clock-chip {
+      box-shadow: none;
+      border: 1px solid var(--line);
+      padding: 4px 14px 4px 6px;
+      background: var(--card);
+    }
+
+    .clock-chip svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .clock-chip b {
+      font-size: 1.15rem;
+    }
+
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .clock-chip small {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main-nav {
+        display: none;
+      }
+
+      .brand {
+        margin-right: auto;
+      }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--card) 94%, transparent);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+      }
+
+      .bottom-nav a {
+        flex-direction: column;
+        gap: 0;
+        padding: 4px;
+        font-size: .78rem;
+      }
+
+      .bottom-nav a.on {
+        color: var(--accent);
+        background: var(--soft);
+      }
+
+      .bottom-nav .nv-ic {
+        width: 30px;
+        height: 30px;
+      }
+
+      body {
+        padding-bottom: 78px;
+      }
+
+      #toasts {
+        bottom: 92px;
+      }
+    }
+
+    /* ---------- 先生用メニュー（たためる帯） ---------- */
+    .t-area {
+      padding-top: 14px;
+    }
+
+    .t-bar {
+      border-radius: 18px;
+      background: linear-gradient(120deg, #262b52, #343a6e);
+      color: #fff;
+      box-shadow: var(--sh-1);
+      overflow: hidden;
+    }
+
+    body.theme-kukkiri .t-bar {
+      background: #000;
+    }
+
+    .t-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 16px;
+      border: 0;
+      background: none;
+      color: inherit;
+      text-align: left;
+    }
+
+    .t-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .t-title b {
+      font-size: 1rem;
+    }
+
+    .t-en {
+      font-size: .56rem;
+    }
+
+    .t-sum {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .t-sum span {
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .12);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .t-chev svg {
+      transition: transform .2s;
+    }
+
+    .t-area.open .t-chev svg {
+      transform: rotate(180deg);
+    }
+
+    .t-area-row {
+      padding: 4px 14px 16px;
+      align-items: start;
+    }
+
+    .t-group {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .t-app {
+      border-radius: 14px;
+      padding: 8px 10px 8px 8px;
+    }
+
+    .t-app .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .t-sum {
+        display: none;
+      }
+
+      .t-chev {
+        margin-left: auto;
+      }
+    }
+
+    /* ---------- きょう（ヒーロー） ---------- */
+    .hero {
+      padding-top: 16px;
+    }
+
+    .hero-panel {
+      border-radius: 28px;
+      padding: 30px 30px 120px;
+      box-shadow: 0 18px 40px rgba(30, 30, 100, .22);
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .greet {
+      grid-template-columns: auto 1fr;
+      align-content: start;
+      gap: 18px 18px;
+    }
+
+    .mascot {
+      width: 138px;
+      height: 138px;
+    }
+
+    .bubble {
+      border: 0;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 30, .25);
+      padding: 16px 20px;
+    }
+
+    .bubble::before {
+      border: 0;
+      left: -8px;
+    }
+
+    .bubble b {
+      font-size: 1.55rem;
+    }
+
+    .hero-sub {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .goal-card {
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 30, .2);
+      padding: 12px 14px;
+    }
+
+    .goal-card.done {
+      background: linear-gradient(100deg, #fff6d6, #fff);
+    }
+
+    .today-stk {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .18);
+      backdrop-filter: blur(4px);
+    }
+
+    .kimochi {
+      border: 0;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 30, .25);
+      padding: 22px;
+      align-self: start;
+    }
+
+    .h3 {
+      font-size: 1.2rem;
+    }
+
+    .feels {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .feel {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 1rem;
+    }
+
+    .feel .icon-box {
+      width: 46px;
+      height: 46px;
+    }
+
+    .feel:hover {
+      background: var(--card);
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
+
+    .feel[aria-pressed="true"] {
+      background: var(--soft);
+      border-color: var(--accent);
+      transform: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .feel-msg {
+      border-radius: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-panel {
+        padding: 18px 14px 80px;
+        border-radius: 22px;
+      }
+
+      .mascot {
+        width: 92px;
+        height: 92px;
+      }
+
+      .feels {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ---------- セクション ---------- */
+    .section {
+      padding: 46px 0 0;
+    }
+
+    .sec-head {
+      margin-bottom: 16px;
+      gap: 8px 18px;
+    }
+
+    .sec-title {
+      font-size: 1.55rem;
+      gap: 14px;
+    }
+
+    .sec-title .icon-box {
+      width: 54px;
+      height: 54px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--sh-1);
+    }
+
+    .sec-title .eyebrow {
+      font-size: .62rem;
+    }
+
+    .sec-lead {
+      font-size: .95rem;
+      padding-top: 18px;
+    }
+
+    /* ---------- よてい ---------- */
+    .sched-panel {
+      padding: 6px 18px 14px;
+    }
+
+    .sched-hint {
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 10px 4px 0;
+    }
+
+    .sched-bar {
+      gap: 10px;
+    }
+
+    .progress {
+      height: 12px;
+      border: 0;
+      background: var(--bg-2);
+    }
+
+    .progress i {
+      background: linear-gradient(90deg, var(--good), #48d1a0);
+    }
+
+    .steps {
+      gap: 12px;
+      padding: 22px 4px 12px;
+    }
+
+    .step {
+      flex: 0 0 136px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: none;
+      border-radius: 18px;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .step:hover {
+      background: var(--card);
+      box-shadow: var(--sh-1);
+    }
+
+    .step.now {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 22%, transparent);
+      transform: translateY(-4px);
+    }
+
+    .step .tag {
+      border-radius: 8px;
+    }
+
+    .step.next .tag {
+      border: 1px solid var(--line);
+    }
+
+    .sched-all {
+      border-radius: 14px;
+    }
+
+    /* ---------- まなびの へや ---------- */
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 2px 2px 10px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      flex: none;
+      min-height: 46px;
+      padding: 4px 14px 4px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--sh-1);
+      font-size: .95rem;
+      white-space: nowrap;
+    }
+
+    .tab .icon-box {
+      width: 32px;
+      height: 32px;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--c, var(--accent));
+      border-color: transparent;
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--c, var(--accent)) 35%, transparent);
+    }
+
+    .tab[aria-selected="true"] .icon-box {
+      border-radius: 10px;
+    }
+
+    .shelf {
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--sh-1);
+      background: var(--card);
+      font-weight: 900;
+    }
+
+    .pill .icon-box {
+      width: 30px;
+      height: 30px;
+    }
+
+    .cat-shelf {
+      margin-bottom: 30px;
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .cat-head .icon-box {
+      width: 38px;
+      height: 38px;
+      padding: 4px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--c) 16%, var(--card));
+    }
+
+    .cat-head .n {
+      min-width: 1.8em;
+      padding: 0 .5em;
+      border-radius: 99px;
+      background: var(--bg-2);
+      font-size: .78rem;
+      text-align: center;
+      color: var(--ink-2);
+    }
+
+    .cat-head::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--c) 40%, transparent), transparent);
+    }
+
+    .cat-note {
+      font-size: .82rem;
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .cat-shelf.is-jisyu {
+      padding: 16px 16px 18px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--c) 14%, var(--card)), color-mix(in srgb, var(--c) 4%, var(--card)));
+      border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line));
+    }
+
+    .apps {
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    /* アプリカード */
+    .app {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--sh-1);
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .app::before {
+      display: none;
+    }
+
+    .app:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sh-2);
+    }
+
+    .app-link {
+      align-items: stretch;
+      text-align: left;
+      padding: 0;
+      gap: 0;
+    }
+
+    .app-art {
+      width: auto;
+      height: 136px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255, 255, 255, .9) 0 1.6px, transparent 2.4px) 0 0 / 46px 46px,
+        radial-gradient(120% 120% at 30% 10%, color-mix(in srgb, var(--c) 30%, #fff), color-mix(in srgb, var(--c) 12%, #fff) 70%);
+    }
+
+    body.theme-yoru .app-art {
+      background: radial-gradient(120% 120% at 30% 10%, color-mix(in srgb, var(--c) 38%, #232948), color-mix(in srgb, var(--c) 14%, #232948) 70%);
+    }
+
+    .app-art::after {
+      display: none;
+    }
+
+    .app-art .ic {
+      width: 86px;
+      height: 86px;
+      filter: drop-shadow(0 6px 10px rgba(30, 30, 80, .18));
+      transition: transform .2s;
+    }
+
+    .app:hover .app-art .ic {
+      animation: none;
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .app-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 14px 16px 16px;
+      flex: 1;
+    }
+
+    .app-cat {
+      display: inline-flex;
+      align-self: flex-start;
+      margin: 0;
+      padding: 0;
+      background: none;
+      font-size: .74rem;
+      font-weight: 900;
+      color: color-mix(in srgb, var(--c) 75%, #000);
+      letter-spacing: .06em;
+    }
+
+    body.theme-yoru .app-cat {
+      color: color-mix(in srgb, var(--c) 70%, #fff);
+    }
+
+    .app-cat::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin: auto 6px auto 0;
+      border-radius: 50%;
+      background: var(--c);
+    }
+
+    .app-title {
+      font-size: 1.22rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .app-desc {
+      font-size: .9rem;
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .app-go {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      border-radius: 12px;
+      font-weight: 900;
+      background: color-mix(in srgb, var(--c) 14%, var(--card));
+      color: color-mix(in srgb, var(--c) 72%, #000);
+      transition: background .15s, color .15s;
+    }
+
+    body.theme-yoru .app-go {
+      color: color-mix(in srgb, var(--c) 70%, #fff);
+    }
+
+    .app:hover .app-go {
+      background: var(--c);
+      color: #fff;
+    }
+
+    .app-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      padding: 0;
+      grid-template-columns: none;
+    }
+
+    .app-actions button {
+      width: 40px;
+      height: 40px;
+      min-height: 0;
+      padding: 0;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(30, 30, 80, .12);
+    }
+
+    .app-actions button:hover {
+      transform: scale(1.06);
+    }
+
+    .app-actions .fav[aria-pressed="true"] {
+      background: #ffd34d;
+      color: #5c4300;
+    }
+
+    .badge {
+      top: 12px;
+      left: 12px;
+      right: auto;
+      padding: .15em .8em;
+      border-radius: 8px;
+      background: #ff6b6b;
+      box-shadow: 0 4px 10px rgba(255, 80, 80, .3);
+      font-size: .74rem;
+      letter-spacing: .06em;
+    }
+
+    .empty {
+      border: 2px dashed var(--line);
+      background: var(--card);
+    }
+
+    @media (max-width: 560px) {
+      .apps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .app-art {
+        height: 108px;
+      }
+
+      .app-art .ic {
+        width: 66px;
+        height: 66px;
+      }
+
+      .app-body {
+        padding: 10px 12px 12px;
+      }
+
+      .app-title {
+        font-size: 1.05rem;
+      }
+
+      .app-desc {
+        font-size: .8rem;
+      }
+
+      .app-actions button {
+        width: 34px;
+        height: 34px;
+      }
+
+      .badge {
+        font-size: .66rem;
+      }
+
+      .cat-note {
+        display: none;
+      }
+    }
+
+    /* ---------- どうぐ ---------- */
+    .tools {
+      padding: 16px;
+    }
+
+    .tool-tabs {
+      gap: 6px;
+      padding: 6px;
+      border-radius: 18px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+
+    .tool-tab {
+      border: 0;
+      background: none;
+      border-radius: 14px;
+      padding: 8px 4px;
+      color: var(--ink-2);
+    }
+
+    .tool-tab .icon-box {
+      width: 44px;
+      height: 44px;
+    }
+
+    .tool-tab:hover {
+      background: var(--card);
+    }
+
+    .tool-tab[aria-selected="true"] {
+      background: var(--card);
+      color: var(--ink);
+      border: 0;
+      box-shadow: var(--sh-1);
+    }
+
+    .vt-face {
+      border: 0;
+      box-shadow: var(--sh-2), inset 0 0 0 10px var(--bg-2);
+    }
+
+    .ft-slot {
+      border: 2px dashed var(--line);
+      background: var(--bg);
+    }
+
+    .ft-slot.filled {
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--sh-1);
+    }
+
+    .ft-slot.active {
+      border: 2px solid var(--accent);
+      background: var(--soft);
+    }
+
+    .tell {
+      border: 1px solid var(--line);
+      box-shadow: var(--sh-1);
+      border-radius: 18px;
+      transition: transform .15s;
+    }
+
+    .tell:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ---------- 星ラボについて・フッター ---------- */
+    .adults {
+      padding: 28px;
+    }
+
+    .principle {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 18px;
+    }
+
+    .footer {
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---------- モーダル ---------- */
+    .modal {
+      background: rgba(20, 22, 50, .5);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-box {
+      border: 0;
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(20, 20, 60, .35);
+    }
+
+    .picker button {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .picker button:hover {
+      background: var(--soft);
+    }
+
+    /* ---------- いんさつ ---------- */
+    @media print {
+
+      body.printing .bottom-nav,
+      body.printing .sched-hint {
+        display: none !important;
+      }
+
+      body.printing .sched-panel {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+
+
+    /* ---------- 教科ごとの 棚（ぜんぶ表示） ---------- */
+    .shelves {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-flow: row dense;
+      gap: 18px;
+    }
+
+    .cat-shelf {
+      grid-column: span var(--span, 1);
+      margin: 0;
+      padding: 14px 14px 16px;
+      border-radius: 24px;
+      background: linear-gradient(170deg, color-mix(in srgb, var(--c) 9%, var(--card)), var(--card) 70%);
+      border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line));
+    }
+
+    .cat-shelf .apps {
+      grid-template-columns: repeat(var(--span, 1), 1fr);
+      gap: 14px;
+    }
+
+    .cat-shelf .cat-head {
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+    }
+
+    .cat-shelf.is-jisyu {
+      padding: 14px 14px 16px;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, var(--card)), color-mix(in srgb, var(--c) 5%, var(--card)));
+    }
+
+    .cat-shelf .app {
+      box-shadow: 0 1px 2px rgba(25, 28, 70, .05);
+    }
+
+    @media (max-width: 1000px) {
+      .shelves {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cat-shelf.span-3,
+      .cat-shelf.span-4 {
+        grid-column: span 2;
+      }
+
+      .cat-shelf.span-3 .apps,
+      .cat-shelf.span-4 .apps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shelves {
+        grid-template-columns: 1fr;
+      }
+
+      .cat-shelf {
+        grid-column: auto !important;
+        padding: 12px 10px 12px;
+      }
+
+      .cat-shelf .apps {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    /* ---------- スマホの こまかい調整 ---------- */
+    .sched-bar span {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .sched-bar {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .sched-bar .progress {
+        flex: 1;
+        width: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .feels {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .feel {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 8px 2px;
+        font-size: .85rem;
+        white-space: nowrap;
+      }
+
+      .feel .icon-box {
+        width: 44px;
+        height: 44px;
+      }
+
+      .kimochi {
+        padding: 16px 14px;
+      }
+
+      .sec-lead {
+        padding-top: 0;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .badge {
+        top: 80px;
+        left: 8px;
+      }
+    }
+
   </style>
 </head>
 
@@ -3125,6 +4347,12 @@
         <span class="brand-mark" id="brand-mark"></span>
         <span><span class="brand-en">HOSHI LAB</span><span class="brand-name" id="site-name">星ラボ</span><span class="brand-sub" id="site-sub">きみの「できた」が ほしに なる</span></span>
       </a>
+      <nav class="main-nav" aria-label="ページの メニュー">
+        <a href="#today" data-nav="today"><span class="nv-ic" data-ic="sun"></span><span>きょう</span></a>
+        <a href="#schedule" data-nav="schedule"><span class="nv-ic" data-ic="calendar"></span><span>よてい</span></a>
+        <a href="#apps" data-nav="apps"><span class="nv-ic" data-ic="rocket"></span><span>まなぶ</span></a>
+        <a href="#tools" data-nav="tools"><span class="nv-ic" data-ic="telescope"></span><span>どうぐ</span></a>
+      </nav>
       <div class="clock-chip" aria-label="いまの じかん" role="timer">
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="18" fill="#fff" stroke="#4b3b2f" stroke-width="2.2" />
@@ -3150,13 +4378,14 @@
     ===================================================== -->
     <section class="t-area" id="teacher-area" aria-labelledby="ta-h">
       <div class="wrap">
-        <div class="t-area-box">
-          <div class="t-area-head">
-            <span class="t-badge"><span data-ui="key"></span>先生用</span><span class="t-en">STAFF ROOM</span>
-            <h2 id="ta-h">先生用メニュー</h2>
-            <p>校務・授業準備に使うアプリと、印刷用のプリントです。</p>
-          </div>
-          <div class="t-area-row" id="teacher-row"></div>
+        <div class="t-bar">
+          <button class="t-toggle" id="t-toggle" aria-expanded="false" aria-controls="teacher-row">
+            <span class="t-badge"><span data-ui="key"></span>先生用</span>
+            <span class="t-title"><span class="t-en">STAFF ROOM</span><b id="ta-h">先生用メニュー</b></span>
+            <span class="t-sum" id="t-sum"></span>
+            <span class="t-chev" data-ui="down"></span>
+          </button>
+          <div class="t-area-row" id="teacher-row" hidden></div>
         </div>
       </div>
     </section>
@@ -3164,7 +4393,7 @@
     <!-- =====================================================
          ヒーロー（あいさつ ＆ いまの きもち）
     ===================================================== -->
-    <section class="hero">
+    <section class="hero" id="today">
       <div class="wrap">
         <div class="hero-panel">
           <svg class="scene" id="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -3210,10 +4439,12 @@
                 <b id="greet-title">こんにちは！</b>
                 <span id="greet-text">きょうも じぶんの ペースで やってみよう。</span>
               </div>
+              <div class="hero-sub">
               <div class="goal-card" id="goal-card" aria-live="polite"></div>
               <div class="today-stk" aria-label="きょう あつめた ほし">
                 <span class="ts-label"><span class="icon-box" data-ic="star"></span>きょうの ほし</span>
                 <span class="row-stk" id="today-stk"></span>
+              </div>
               </div>
             </div>
 
@@ -3225,12 +4456,6 @@
           </div>
         </div>
 
-        <nav class="quick" aria-label="ページの なか">
-          <a class="nav-tile" href="#schedule"><span class="icon-box" data-ic="calendar"></span><span>よてい<small>きょうの ながれ</small></span></a>
-          <a class="nav-tile" href="#jisyu" id="nav-jisyu"><span class="icon-box" data-ic="pencil"></span><span>じしゅう<small>じぶんで れんしゅう</small></span></a>
-          <a class="nav-tile" href="#apps"><span class="icon-box" data-ic="rocket"></span><span>アプリ<small>えらんで まなぶ</small></span></a>
-          <a class="nav-tile" href="#tools"><span class="icon-box" data-ic="telescope"></span><span>ラボの どうぐ<small>タイマー・せいざ</small></span></a>
-        </nav>
       </div>
     </section>
 
@@ -3246,45 +4471,33 @@
             <button class="btn btn-sub btn-sm" id="sched-big"><span data-ui="expand"></span>おおきく みる</button>
           </div>
         </div>
-        <p class="sec-lead">おわったら カードを タッチしてね。</p>
+        <div class="panel sched-panel">
+        <p class="sched-hint">おわったら カードを タッチしてね。</p>
         <p class="print-title" id="print-title">きょうの よてい</p>
         <div class="steps" id="steps"></div>
         <div class="sched-all" id="sched-all" hidden><span class="icon-box" data-ic="star"></span>きょうの よていが ぜんぶ おわったよ！ よく がんばったね。</div>
-      </div>
-    </section>
-
-    <!-- =====================================================
-         じしゅう コーナー（自習用の窓口）
-         ・APPS の中で cat: 'jisyu' のアプリが、自動でここに並びます
-    ===================================================== -->
-    <section class="section" id="jisyu" hidden>
-      <div class="wrap">
-        <div class="panel jisyu">
-          <div class="sec-head">
-            <h2 class="sec-title"><span class="icon-box" data-ic="pencil"></span><span><small class="eyebrow">SELF STUDY</small>じしゅう ルーム</span></h2>
-            <p class="sec-lead">じぶんで えらんで、もくもく れんしゅう しよう。</p>
-            <button class="btn btn-sub btn-sm" id="jisyu-all" style="margin-left:auto;">ぜんぶ みる<span data-ui="arrow"></span></button>
-          </div>
-          <div class="jisyu-row" id="jisyu-row"></div>
         </div>
       </div>
     </section>
+
 
     <!-- =====================================================
          アプリを えらぼう
          ─────────────────────────────────────────────
          ■ アプリの追加は、ページ下の <script> の中の
            「APPS」というリストに1かたまり足すだけです。
-           カード・タブ・件数・じしゅうコーナーは自動で作られます。
+           カード・タブ・件数・教科ごとの棚は自動で作られます。
+           cat: 'jisyu' のアプリは「じしゅう」の棚（いちばん上）に並びます。
     ===================================================== -->
     <section class="section" id="apps">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-title"><span class="icon-box" data-ic="rocket"></span><span><small class="eyebrow">LAB APPS</small>アプリを えらぼう</span></h2>
+          <h2 class="sec-title"><span class="icon-box" data-ic="rocket"></span><span><small class="eyebrow">LEARNING</small>まなびの へや</span></h2>
+          <p class="sec-lead">すきな アプリを えらんで、まなぼう。</p>
         </div>
         <div class="tabs" id="tabs" role="tablist" aria-label="アプリの しゅるい"></div>
         <div class="shelf" id="recent-shelf" hidden><span class="shelf-label"><span data-ui="recent"></span>さいきん つかった</span><span id="recent-row" class="shelf" style="margin:0"></span></div>
-        <div class="apps" id="app-grid"></div>
+        <div id="app-grid"></div>
         <div class="empty" id="app-empty" hidden></div>
       </div>
     </section>
@@ -3442,6 +4655,13 @@
     </section>
   </main>
 
+  <nav class="bottom-nav" aria-label="ページの メニュー">
+        <a href="#today" data-nav="today"><span class="nv-ic" data-ic="sun"></span><span>きょう</span></a>
+        <a href="#schedule" data-nav="schedule"><span class="nv-ic" data-ic="calendar"></span><span>よてい</span></a>
+        <a href="#apps" data-nav="apps"><span class="nv-ic" data-ic="rocket"></span><span>まなぶ</span></a>
+        <a href="#tools" data-nav="tools"><span class="nv-ic" data-ic="telescope"></span><span>どうぐ</span></a>
+  </nav>
+
   <footer class="footer">
     <div class="wrap">
       <span class="footer-brand"><span class="icon-box" style="width:40px;height:40px" id="footer-mascot"></span>© <span id="year">2026</span> <span id="footer-name">星ラボ</span><span class="footer-en">HOSHI LAB</span></span>
@@ -3579,7 +4799,7 @@
            title: 'とけいを よもう',    ← アプリの名前（ひらがな中心がおすすめ）
            desc: 'ながい はりと みじかい はりを よんでみよう！',
            href: './tokubetusienn/tokei/index.html',   ← アプリの場所
-           badge: 'new',                ← 「あたらしい」マーク。いらなければ消す
+           added: '2026-12-20',         ← 追加した日。2週間「あたらしい」マークがつきます
            // soon: true,               ← 準備中のとき（押せないカードになります）
            // yomi: 'とけいを よもう。', ← 読み上げの文を変えたいときだけ
          },
@@ -3601,7 +4821,7 @@
         title: 'ポップコーンを かおう',
         desc: 'おかねを つかって、ポップコーンを かう れんしゅうを しよう！',
         href: './tokubetusienn/poxtupuko-n/index.html',
-        badge: 'new',
+        added: '2026-11-21',
       },
       {
         id: 'jikantoyotei',
@@ -3610,7 +4830,7 @@
         title: 'じかんわりと よてい',
         desc: 'きょうの じかんわりや よていを かくにん しよう！',
         href: './tokubetusienn/zikantoyotei/index.html',
-        badge: 'new',
+        added: '2026-11-22',
       },
       {
         id: 'kakezan',
@@ -3620,7 +4840,7 @@
         desc: 'かけざん（くく）の れんしゅうを しよう！',
         yomi: 'かけざん。くくの れんしゅうを しよう！',
         href: './sannsuu/kakezann/index.html',
-        badge: 'new',
+        added: '2026-11-28',
       },
       {
         id: 'hiragana',
@@ -3629,7 +4849,7 @@
         title: 'ひらがな',
         desc: 'ひらがなの れんしゅうを しよう！',
         href: './kokugo/hiragana/index.html',
-        badge: 'new',
+        added: '2026-11-28',
       },
       {
         id: 'manabi',
@@ -3638,7 +4858,16 @@
         title: 'まなび',
         desc: 'いろいろな まなびに チャレンジ しよう！',
         href: './manabi/index.html',
-        badge: 'new',
+        added: '2026-12-08',
+      },
+      {
+        id: 'training',
+        cat: 'jisyu',
+        icon: 'dumbbell',
+        title: 'トレーニング',
+        desc: 'まいにち すこしずつ、トレーニング しよう！',
+        href: './toreninngu/index.html',
+        added: '2026-12-20',
       },
       {
         id: 'typing',
@@ -3647,7 +4876,7 @@
         title: 'タイピング',
         desc: 'キーボードで もじを うつ れんしゅうを しよう！',
         href: './zisyuuyou/taipinngu/index.html',
-        badge: 'new',
+        added: '2026-11-22',
       },
     ];
 
@@ -3773,7 +5002,7 @@
       ['bus', 'バス'], ['clock', 'とけい'], ['calendar', 'カレンダー'], ['house', 'いえ'], ['blocks', 'ブロック'], ['puzzle', 'パズル'],
       ['dice', 'ゲーム'], ['coin', 'おかね'], ['sofa', 'やすむ'], ['toilet', 'トイレ'], ['soap', 'てあらい'], ['cup', 'みず'],
       ['hand', 'てつだって'], ['question', 'わからない'], ['earmuff', 'うるさい'], ['thermo', 'ぐあい'], ['talk', 'はなす'], ['heart', 'すき'],
-      ['star', 'ほし'], ['check', 'できた'], ['popcorn', 'おやつ'], ['kuku', 'かけざん'], ['hiragana', 'ひらがな'], ['calcsheet', 'けいさん'], ['fraction', 'ぶんすう'], ['multiple', 'ばいすう'], ['kanasheet', 'かなプリント'], ['kanji', 'かんじ'], ['sakubun', 'さくぶん'], ['toolbox', 'どうぐ'], ['apple', 'くだもの'], ['car', 'くるま'],
+      ['star', 'ほし'], ['check', 'できた'], ['popcorn', 'おやつ'], ['kuku', 'かけざん'], ['hiragana', 'ひらがな'], ['calcsheet', 'けいさん'], ['fraction', 'ぶんすう'], ['multiple', 'ばいすう'], ['kanasheet', 'かなプリント'], ['kanji', 'かんじ'], ['sakubun', 'さくぶん'], ['dumbbell', 'トレーニング'], ['toolbox', 'どうぐ'], ['apple', 'くだもの'], ['car', 'くるま'],
       ['ear', 'きく'], ['target', 'めあて'], ['telescope', 'かんさつ'], ['flask', 'じっけん'], ['rocket', 'ロケット'], ['planet', 'うちゅう'],
       ['moon', 'つき'], ['sparkle', 'きらきら'], ['observatory', 'ラボ'], ['month', 'よていひょう'],
     ];
@@ -4082,6 +5311,11 @@
         <g fill="none" stroke="#f4a3a3" stroke-width="1.4"><path d="M12 12h32v40H12z"/><path d="M20 12v40M28 12v40M36 12v40M12 20h32M12 28h32M12 36h32M12 44h32"/></g>
         <g font-size="7" fill="${OL}" font-weight="900" stroke="none" text-anchor="middle" font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Meiryo',sans-serif"><text x="40" y="18.5">き</text><text x="40" y="26.5">よ</text><text x="40" y="34.5">う</text><text x="32" y="18.5">は</text></g>
         <path d="M60 22L42 52l-4 6 6-4 18-30z" fill="#ffd166"/><path d="M38 58l1.5-4 2.5 2.5z" fill="${OL}"/>`,
+      dumbbell: `<g transform="rotate(-20 32 34)"><rect x="18" y="31" width="28" height="6" rx="3" fill="#c9ced6"/>
+        <rect x="6" y="20" width="9" height="28" rx="4" fill="#7c83e8"/><rect x="13" y="24" width="7" height="20" rx="3" fill="#9aa0f0"/>
+        <rect x="49" y="20" width="9" height="28" rx="4" fill="#7c83e8"/><rect x="44" y="24" width="7" height="20" rx="3" fill="#9aa0f0"/></g>
+        <path d="M50 6l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#ffd34d" stroke-width="1.8"/>
+        <path d="M12 56q4-4 8 0M22 58q3-3 6 0" fill="none" stroke="#bdb2a2" stroke-width="2"/>`,
       telescope: `<path d="M21 58l10-18M43 58L33 40M32 40v18" fill="none" stroke-width="3.2"/>
         <g transform="rotate(-28 32 30)"><rect x="9" y="23" width="40" height="14" rx="5" fill="#7c83e8"/><rect x="45" y="19.5" width="11" height="21" rx="3.5" fill="#5b61c9"/>
         <rect x="4" y="25.5" width="7" height="9" rx="2" fill="#c9ccf5"/><path d="M22 23v14" fill="none" stroke="#fff" stroke-width="2.4"/></g>
@@ -4531,57 +5765,110 @@
       const cats = CATS.filter(c => apps.some(a => a.cat === c.id));
       if (!['all', 'fav', ...cats.map(c => c.id)].includes(curTab)) curTab = 'all';
       const favN = apps.filter(a => favs.includes(a.id)).length;
-      const tab = (id, icon, label, n, color) => `<button class="tab" role="tab" data-tab="${id}" ${color ? `style="--c:${color}"` : ''} aria-selected="${curTab === id}">${box(icon)}${esc(label)}<span class="n">${n}</span></button>`;
-      $('#tabs').innerHTML = tab('all', 'rainbow', 'ぜんぶ', apps.length) + tab('fav', 'star', 'すき', favN, '#e2b33b') +
+      const tab = (id, icon, label, n, color) => `<button class="tab" role="tab" data-tab="${id}" ${color ? `style="--c:${color}"` : ''} aria-selected="${curTab === id}">${box(icon)}<span>${esc(label)}</span><span class="n">${n}</span></button>`;
+      $('#tabs').innerHTML = tab('all', 'rainbow', 'ぜんぶ', apps.length) + tab('fav', 'star', 'すき', favN, '#e2a91b') +
         cats.map(c => tab(c.id, c.icon, c.label, apps.filter(a => a.cat === c.id).length, c.color)).join('');
+    }
+
+    // 追加してから 14日間は「あたらしい」
+    function isNew(a) {
+      if (a.badge === 'new') return true;
+      if (!a.added) return false;
+      const days = (Date.now() - new Date(a.added + 'T00:00:00').getTime()) / 864e5;
+      return days >= 0 && days < 14;
     }
 
     function cardHTML(a) {
       const c = catOf(a.cat), isFav = favs.includes(a.id);
-      const badge = a.soon ? '<span class="badge soon">じゅんびちゅう</span>' : a.badge === 'new' ? '<span class="badge">あたらしい</span>' : '';
+      const badge = a.soon ? '<span class="badge soon">じゅんびちゅう</span>' : isNew(a) ? '<span class="badge">あたらしい</span>' : '';
       const open = a.soon ? '<div class="app-link" aria-disabled="true">' : `<a class="app-link" href="${esc(a.href)}" data-id="${esc(a.id)}">`;
       const close = a.soon ? '</div>' : '</a>';
       return `<article class="app ${a.soon ? 'is-soon' : ''}" style="--c:${c.color}" data-id="${esc(a.id)}">
         ${open}<span class="app-art">${ic(a.icon || c.icon)}</span>
-          <span class="app-cat">${box(c.icon)}${esc(c.label)}</span>
-          <strong class="app-title">${esc(a.title)}</strong>
-          <span class="app-desc">${esc(a.desc || '')}</span>${close}
+          <span class="app-body">
+            <span class="app-cat">${esc(c.label)}</span>
+            <strong class="app-title">${esc(a.title)}</strong>
+            <span class="app-desc">${esc(a.desc || '')}</span>
+            <span class="app-go">${a.soon ? 'もうすぐ' : 'ひらく'}${ui('arrow')}</span>
+          </span>${close}
         <div class="app-actions">
-          <button class="say" type="button" aria-label="${esc(a.title)}を よみあげる">${ui('speaker')}よむ</button>
-          <button class="fav" type="button" aria-pressed="${isFav}" aria-label="すきに いれる">${ui(isFav ? 'starfill' : 'star')}すき</button>
+          <button class="say" type="button" aria-label="${esc(a.title)}を よみあげる" title="よむ">${ui('speaker')}</button>
+          <button class="fav" type="button" aria-pressed="${isFav}" aria-label="すきに いれる" title="すき">${ui(isFav ? 'starfill' : 'star')}</button>
         </div>${badge}
       </article>`;
+    }
+
+    function shelfHTML(c, items) {
+      const span = Math.min(items.length, 4);
+      return `<section class="cat-shelf span-${span} ${c.id === 'jisyu' ? 'is-jisyu' : ''}" style="--c:${c.color};--span:${span}" aria-label="${esc(c.label)}">
+        <h3 class="cat-head">${box(c.icon)}<span>${esc(c.label)}</span><span class="n">${items.length}</span>${c.id === 'jisyu' ? '<span class="cat-note">じぶんで えらんで、もくもく れんしゅう</span>' : ''}</h3>
+        <div class="apps">${items.map(cardHTML).join('')}</div>
+      </section>`;
     }
 
     function renderApps() {
       renderTabs();
       const apps = visibleApps();
       const list = curTab === 'all' ? apps : curTab === 'fav' ? apps.filter(a => favs.includes(a.id)) : apps.filter(a => a.cat === curTab);
-      $('#app-grid').innerHTML = list.map(cardHTML).join('');
+      if (curTab === 'all') {
+        const others = apps.filter(a => !CATS.some(c => c.id === a.cat));
+        $('#app-grid').className = 'shelves';
+        $('#app-grid').innerHTML = CATS.map(c => {
+          const items = apps.filter(a => a.cat === c.id);
+          return items.length ? shelfHTML(c, items) : '';
+        }).join('') + (others.length ? shelfHTML({ id: 'other', icon: 'star', label: 'そのほか', color: '#8b8fb3' }, others) : '');
+      } else {
+        $('#app-grid').className = '';
+        $('#app-grid').innerHTML = `<div class="apps">${list.map(cardHTML).join('')}</div>`;
+      }
       const empty = $('#app-empty');
       empty.hidden = list.length > 0;
       if (!list.length) empty.innerHTML = curTab === 'fav' ?
-        `${box('star')}カードの「すき」を おすと、ここに あつまるよ。` :
+        `${box('star')}カードの ほしマークを おすと、ここに あつまるよ。` :
         `${box('plant')}アプリは じゅんびちゅう です。もうすこし まってね。`;
       const recent = store.get('recent', []).map(id => apps.find(a => a.id === id)).filter(Boolean);
       $('#recent-shelf').hidden = curTab !== 'all' || recent.length === 0;
-      $('#recent-row').innerHTML = recent.map(a => `<a class="pill" href="${esc(a.href)}" data-id="${esc(a.id)}">${box(a.icon)}${esc(a.title)}</a>`).join('');
-      const js = apps.filter(a => a.cat === 'jisyu' && !a.soon);
-      $('#jisyu').hidden = js.length === 0;
-      $('#nav-jisyu').hidden = js.length === 0;
-      $('#jisyu-row').innerHTML = js.map(a => `<a class="jisyu-go" href="${esc(a.href)}" data-id="${esc(a.id)}">${box(a.icon)}<span><b>${esc(a.title)}</b><small>${esc(a.desc || '')}</small></span><span class="go">${ui('play')}</span></a>`).join('');
+      $('#recent-row').innerHTML = recent.map(a => `<a class="pill" href="${esc(a.href)}" data-id="${esc(a.id)}" style="--c:${catOf(a.cat).color}">${box(a.icon)}${esc(a.title)}</a>`).join('');
     }
     function renderTeacherArea() {
       const show = store.get('show_teacher', true) && TEACHER_APPS.length > 0;
       $('#teacher-area').hidden = !show;
       const card = a => `<a class="t-app" href="${esc(a.href)}">${box(a.icon || 'calendar')}<span><b>${esc(a.title)}</b><small>${esc(a.desc || '')}</small></span><span class="go">${ui('arrow')}</span></a>`;
       const groups = TEACHER_GROUPS.concat([{ id: '', icon: 'toolbox', label: 'そのほか' }]);
+      const sum = [];
       $('#teacher-row').innerHTML = groups.map(g => {
         const items = TEACHER_APPS.filter(a => (a.group || '') === g.id || (!g.id && !TEACHER_GROUPS.some(x => x.id === a.group)));
         if (!items.length) return '';
+        sum.push(`${esc(g.label)} ${items.length}`);
         return `<div class="t-group"><span class="t-group-label">${box(g.icon)}${esc(g.label)}<span class="n">${items.length}</span></span><div class="t-group-row">${items.map(card).join('')}</div></div>`;
       }).join('');
+      $('#t-sum').innerHTML = sum.map(s => `<span>${s}</span>`).join('');
+      setTeacherOpen(store.get('t_open', false));
     }
+
+    function setTeacherOpen(open) {
+      $('#teacher-row').hidden = !open;
+      $('#t-toggle').setAttribute('aria-expanded', open);
+      $('#teacher-area').classList.toggle('open', open);
+    }
+    $('#t-toggle').addEventListener('click', () => {
+      const open = $('#teacher-row').hidden;
+      store.set('t_open', open);
+      setTeacherOpen(open);
+    });
+
+    /* ページの メニュー（いま みている ばしょを ひからせる） */
+    (function navSpy() {
+      const links = $$('[data-nav]');
+      if (!('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.dataset.nav === en.target.id));
+      }), { rootMargin: '-40% 0px -55% 0px' });
+      ['today', 'schedule', 'apps', 'tools'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
 
     $('#tabs').addEventListener('click', e => {
       const b = e.target.closest('.tab');
@@ -4589,18 +5876,10 @@
       curTab = b.dataset.tab;
       store.set('tab', curTab);
       renderApps();
-      say(b.textContent.replace(/\d+$/, ''));
+      say(b.querySelector('span:not(.n):not(.icon-box)').textContent);
       const nb = $(`#tabs .tab[data-tab="${curTab}"]`);
       if (nb) nb.focus();
     });
-    $('#jisyu-all').addEventListener('click', () => {
-      curTab = 'jisyu';
-      store.set('tab', curTab);
-      renderApps();
-      $('#apps').scrollIntoView({ behavior: S.quiet ? 'auto' : 'smooth' });
-      say('じしゅうの アプリ');
-    });
-
     function openApp(e, link) {
       const id = link.dataset.id;
       const recent = store.get('recent', []).filter(x => x !== id);
@@ -4614,7 +5893,7 @@
       }
     }
     document.addEventListener('click', e => {
-      const link = e.target.closest('a.app-link, #recent-row a.pill, a.jisyu-go');
+      const link = e.target.closest('a.app-link, #recent-row a.pill');
       if (link) return openApp(e, link);
       const card = e.target.closest('.app');
       if (!card) return;
