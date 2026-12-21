@@ -4332,6 +4332,431 @@
       }
     }
 
+    /* =========================================================
+       星ラボ デザイン v4「うちゅう」テーマ（いちばん はじめの見た目）
+       ・夜空の研究所をイメージした、こい紺色と ひかる アクセント
+       ・まぶしさを おさえつつ、文字は くっきり読めるように しています
+    ========================================================= */
+    body.theme-uchu {
+      --bg: #0c0f2e;
+      --bg-2: #161b47;
+      --card: #171c49;
+      --ink: #f1f2ff;
+      --ink-2: #aab0de;
+      --line: rgba(150, 160, 255, .18);
+      --accent: #8b7bff;
+      --accent-2: #38c8ff;
+      --accent-ink: #ffffff;
+      --soft: rgba(139, 123, 255, .16);
+      --good: #2fd39a;
+      --focus: #38c8ff;
+      --glass: rgba(26, 31, 80, .72);
+      --sh-1: inset 0 1px 0 rgba(255, 255, 255, .05), 0 10px 28px rgba(0, 0, 10, .35);
+      --sh-2: 0 0 0 1px rgba(150, 160, 255, .3), 0 20px 48px rgba(0, 0, 10, .55), 0 0 44px rgba(139, 123, 255, .22);
+      --shadow: var(--sh-1);
+      background:
+        radial-gradient(900px 600px at 90% -10%, rgba(120, 90, 255, .28), transparent 60%),
+        radial-gradient(800px 600px at -10% 40%, rgba(40, 170, 255, .14), transparent 60%),
+        radial-gradient(700px 500px at 60% 110%, rgba(255, 110, 200, .10), transparent 60%),
+        #0c0f2e;
+      background-attachment: fixed;
+    }
+
+    /* うすい 星空 */
+    body.theme-uchu::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(1.2px 1.2px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 120px 80px, #cfd4ff, transparent),
+        radial-gradient(1.4px 1.4px at 200px 160px, #fff, transparent),
+        radial-gradient(1px 1px at 60px 190px, #bfc6ff, transparent),
+        radial-gradient(1.1px 1.1px at 170px 20px, #fff, transparent);
+      background-size: 240px 220px;
+    }
+
+    body.theme-uchu .panel,
+    body.theme-uchu .app,
+    body.theme-uchu .tab,
+    body.theme-uchu .pill,
+    body.theme-uchu .icon-btn,
+    body.theme-uchu .clock-chip,
+    body.theme-uchu .btn-sub,
+    body.theme-uchu .sec-title .icon-box,
+    body.theme-uchu .tell,
+    body.theme-uchu .ft-slot.filled,
+    body.theme-uchu .principle,
+    body.theme-uchu .modal-box {
+      background: var(--glass);
+      border-color: var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    body.theme-uchu .site-header {
+      background: rgba(12, 15, 46, .72);
+      border-bottom-color: var(--line);
+    }
+
+    body.theme-uchu .main-nav {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .main-nav a.on {
+      background: linear-gradient(135deg, var(--accent), #5f6bff);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(139, 123, 255, .45);
+    }
+
+    body.theme-uchu .main-nav a:hover:not(.on) {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    body.theme-uchu .brand-name {
+      color: #fff;
+    }
+
+    body.theme-uchu .brand-name .k {
+      background: linear-gradient(100deg, #a99bff, #38c8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    body.theme-uchu .eyebrow,
+    body.theme-uchu .brand-en {
+      color: #7fd8ff;
+    }
+
+    /* 見出しを ひからせる */
+    body.theme-uchu .sec-title>span:last-child {
+      background: linear-gradient(100deg, #ffffff 30%, #c9c2ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.theme-uchu .sec-title .eyebrow {
+      -webkit-text-fill-color: #7fd8ff;
+    }
+
+    body.theme-uchu .sec-title .icon-box {
+      box-shadow: 0 0 0 1px var(--line), 0 0 24px rgba(139, 123, 255, .35);
+    }
+
+    /* ヒーロー */
+    body.theme-uchu .hero-panel {
+      box-shadow: 0 0 0 1px rgba(150, 160, 255, .25), 0 24px 60px rgba(0, 0, 0, .5), 0 0 80px rgba(110, 90, 255, .25);
+    }
+
+    body.theme-uchu .bubble,
+    body.theme-uchu .goal-card,
+    body.theme-uchu .kimochi {
+      background: rgba(24, 29, 76, .82);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 0 1px rgba(150, 160, 255, .22), 0 14px 36px rgba(0, 0, 10, .45);
+    }
+
+    body.theme-uchu .bubble::before {
+      background: rgba(24, 29, 76, .95);
+    }
+
+    body.theme-uchu .goal-card.done {
+      background: linear-gradient(100deg, rgba(255, 201, 60, .22), rgba(24, 29, 76, .85));
+      box-shadow: 0 0 0 1px rgba(255, 201, 60, .45), 0 14px 36px rgba(0, 0, 10, .45);
+    }
+
+    body.theme-uchu .feel {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .feel:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    body.theme-uchu .feel[aria-pressed="true"] {
+      background: rgba(139, 123, 255, .22);
+      box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(139, 123, 255, .45);
+    }
+
+    /* よてい */
+    body.theme-uchu .step {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .step:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    body.theme-uchu .step.now {
+      background: linear-gradient(160deg, rgba(139, 123, 255, .3), rgba(56, 200, 255, .12));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 12px 30px rgba(139, 123, 255, .4);
+    }
+
+    body.theme-uchu .step .icon-box {
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35));
+    }
+
+    body.theme-uchu .progress i {
+      background: linear-gradient(90deg, #2fd39a, #38c8ff);
+      box-shadow: 0 0 12px rgba(56, 200, 255, .6);
+    }
+
+    /* まなびの へや */
+    body.theme-uchu .tab[aria-selected="true"] {
+      background: var(--c, var(--accent));
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 8px 24px color-mix(in srgb, var(--c, var(--accent)) 55%, transparent);
+    }
+
+    body.theme-uchu .cat-shelf {
+      background: linear-gradient(170deg, color-mix(in srgb, var(--c) 16%, rgba(26, 31, 80, .75)), rgba(20, 24, 66, .55) 70%);
+      border-color: color-mix(in srgb, var(--c) 30%, transparent);
+      backdrop-filter: blur(6px);
+    }
+
+    body.theme-uchu .cat-shelf.is-jisyu {
+      background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, rgba(26, 31, 80, .8)), rgba(20, 24, 66, .6));
+      box-shadow: 0 0 40px color-mix(in srgb, var(--c) 18%, transparent);
+    }
+
+    body.theme-uchu .cat-head .icon-box {
+      background: color-mix(in srgb, var(--c) 26%, transparent);
+    }
+
+    body.theme-uchu .cat-head .n,
+    body.theme-uchu .tab .n {
+      background: rgba(255, 255, 255, .1);
+      color: var(--ink-2);
+    }
+
+    body.theme-uchu .app {
+      background: rgba(22, 27, 72, .9);
+    }
+
+    body.theme-uchu .app-art {
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255, 255, 255, .55) 0 1.2px, transparent 2px) 0 0 / 40px 40px,
+        radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--c) 62%, #1b2060), color-mix(in srgb, var(--c) 20%, #12164a) 72%);
+    }
+
+    body.theme-uchu .app-art .ic {
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 20, .45));
+    }
+
+    body.theme-uchu .app-cat,
+    body.theme-uchu .app-go {
+      color: color-mix(in srgb, var(--c) 55%, #fff);
+    }
+
+    body.theme-uchu .app-go {
+      background: color-mix(in srgb, var(--c) 22%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent);
+    }
+
+    body.theme-uchu .app:hover {
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 20px 44px rgba(0, 0, 10, .5), 0 0 40px color-mix(in srgb, var(--c) 30%, transparent);
+    }
+
+    body.theme-uchu .app:hover .app-go {
+      background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 70%, #fff));
+      color: #fff;
+    }
+
+    body.theme-uchu .app-actions button {
+      background: rgba(10, 12, 40, .55);
+      color: #fff;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .15);
+    }
+
+    body.theme-uchu .app-actions .fav[aria-pressed="true"] {
+      background: #ffd34d;
+      color: #4a3500;
+    }
+
+    body.theme-uchu .badge {
+      background: linear-gradient(135deg, #ff6b8a, #ff8a5c);
+      box-shadow: 0 0 16px rgba(255, 107, 138, .55);
+    }
+
+    /* どうぐ */
+    body.theme-uchu .tool-tabs {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .tool-tab[aria-selected="true"] {
+      background: linear-gradient(160deg, rgba(139, 123, 255, .35), rgba(56, 200, 255, .15));
+      box-shadow: 0 0 0 1px rgba(139, 123, 255, .5), 0 0 22px rgba(139, 123, 255, .3);
+      color: #fff;
+    }
+
+    body.theme-uchu .vt-face {
+      background: rgba(20, 24, 66, .9);
+      box-shadow: 0 0 0 1px var(--line), 0 0 50px rgba(139, 123, 255, .25), inset 0 0 0 10px rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .vt-center {
+      background: #12164a;
+    }
+
+    body.theme-uchu .seg button {
+      background: rgba(255, 255, 255, .05);
+      border-color: var(--line);
+    }
+
+    body.theme-uchu .seg button[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--accent), #5f6bff);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    body.theme-uchu .ft-slot {
+      background: rgba(255, 255, 255, .03);
+    }
+
+    body.theme-uchu .br-ring {
+      border-color: rgba(150, 160, 255, .3);
+    }
+
+    /* 先生用の帯・フッター・入力 */
+    body.theme-uchu .t-bar {
+      background: linear-gradient(120deg, rgba(40, 46, 110, .85), rgba(60, 50, 140, .75));
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    body.theme-uchu .footer {
+      background: rgba(10, 12, 40, .6);
+      border-top-color: var(--line);
+    }
+
+    body.theme-uchu .input,
+    body.theme-uchu .mini,
+    body.theme-uchu .pick-btn,
+    body.theme-uchu .t-tabs button,
+    body.theme-uchu .theme-btn {
+      background: var(--bg-2);
+      border-color: var(--line);
+    }
+
+    body.theme-uchu .t-tabs button[aria-selected="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    body.theme-uchu .picker button {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    body.theme-uchu .bottom-nav {
+      background: rgba(12, 15, 46, .88);
+    }
+
+    body.theme-uchu .bottom-nav a.on {
+      background: linear-gradient(135deg, var(--accent), #5f6bff);
+      color: #fff;
+    }
+
+    body.theme-uchu .sched-full,
+    body.theme-uchu .bigcard {
+      background: #0c0f2e;
+    }
+
+    body.theme-uchu .sf-now {
+      background: linear-gradient(160deg, rgba(139, 123, 255, .3), rgba(56, 200, 255, .1));
+    }
+
+    body.theme-uchu .sf-next,
+    body.theme-uchu .sf-chip,
+    body.theme-uchu .sf-all {
+      background: var(--glass);
+    }
+
+    /* いんさつは いつも 白い紙に くっきり */
+    @media print {
+      body.printing {
+        --ink: #000;
+        --ink-2: #333;
+        --card: #fff;
+        --bg: #fff;
+        --line: #999;
+        background: #fff !important;
+      }
+
+      body.printing::before {
+        display: none;
+      }
+
+      body.printing .step {
+        background: #fff !important;
+      }
+
+      body.printing .step .l,
+      body.printing .step .t {
+        color: #000 !important;
+      }
+    }
+
+    /* =========================================================
+       どのテーマでも かっこよく（共通の しあげ）
+    ========================================================= */
+    .sec-title .eyebrow {
+      letter-spacing: .28em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 2px;
+      margin: 0 6px 3px 0;
+      vertical-align: middle;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .app-title,
+    .sec-title,
+    .brand-name {
+      letter-spacing: .05em;
+    }
+
+    /* =========================================================
+       イラストの しあげ（v5）
+       ・つや（#ic-gloss）は ic() の中で つけています
+       ・「うちゅう」では うすい ひかりの ふちどりで くっきり
+    ========================================================= */
+    svg.ic {
+      overflow: visible;
+    }
+
+    body.theme-uchu svg.ic {
+      filter: drop-shadow(0 0 .7px rgba(255, 255, 255, .95)) drop-shadow(0 0 5px rgba(150, 140, 255, .35));
+    }
+
+    body.theme-uchu .app-art svg.ic {
+      filter: drop-shadow(0 0 .7px rgba(255, 255, 255, .9)) drop-shadow(0 10px 14px rgba(0, 0, 20, .45));
+    }
+
+    body.theme-uchu .tab[aria-selected="true"] svg.ic,
+    body.theme-kukkiri svg.ic {
+      filter: none;
+    }
+
+    .app-art .ic {
+      width: 98px;
+      height: 98px;
+    }
+
+    @media (max-width: 560px) {
+      .app-art .ic {
+        width: 72px;
+        height: 72px;
+      }
+    }
+
   </style>
 </head>
 
@@ -4681,7 +5106,8 @@
       </div>
       <div class="set-row"><span>いろ<small>みやすい いろを えらんでね</small></span>
         <div class="themes" id="set-theme">
-          <button class="theme-btn" data-v="hoshizora"><i style="background:linear-gradient(#2d3282,#f4f2fb)"></i>ほしぞら</button>
+          <button class="theme-btn" data-v="uchu"><i style="background:radial-gradient(circle at 30% 30%,#5b4bd6,#0d1030 70%)"></i>うちゅう</button>
+          <button class="theme-btn" data-v="hoshizora"><i style="background:linear-gradient(#2d3282,#f4f2fb)"></i>あかるい</button>
           <button class="theme-btn" data-v="mori"><i style="background:#e2eedd"></i>もり</button>
           <button class="theme-btn" data-v="umi"><i style="background:#dfeaf3"></i>うみ</button>
           <button class="theme-btn" data-v="yoru"><i style="background:#2b303b"></i>よる</button>
@@ -4936,9 +5362,25 @@
         id: 'print-kanji',
         group: 'print',
         icon: 'kanji',
-        title: '漢字プリント',
-        desc: '印刷して使える 漢字のプリントです。',
-        href: './innsatuyou/kokugo/kannzi/index.html',
+        title: '漢字テスト',
+        desc: '印刷して使える 漢字テストのプリントです。',
+        href: './innsatuyou/kokugo/kannzi/tesuto/index.html',
+      },
+      {
+        id: 'print-kanji-ziyuu',
+        group: 'print',
+        icon: 'kanji',
+        title: '漢字練習（自由）',
+        desc: '印刷して使える 漢字練習のプリントです。',
+        href: './innsatuyou/kokugo/kannzi/rennsyuu/ziyuu/index.html',
+      },
+      {
+        id: 'print-kanji-tyuui',
+        group: 'print',
+        icon: 'kanji',
+        title: '漢字練習（注意）',
+        desc: '印刷して使える 漢字練習のプリントです。',
+        href: './innsatuyou/kokugo/kannzi/rennsyuu/tyuui/index.html',
       },
       {
         id: 'print-sakubun',
@@ -5037,7 +5479,7 @@
        ・UI    … 24×24 の線のアイコン。ui('なまえ') で使います
        ・あたらしい絵を足すときは、ICONS に1行ふやすだけです
     ========================================================= */
-    const OL = '#4b3b2f'; // りんかくの いろ
+    const OL = '#1f1c48'; // りんかくの いろ（こい あいいろ）
     const TXT = `font-family="'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif" font-weight="900" text-anchor="middle" stroke="none"`;
     const HAND = 'M24 57c-7-3-13-11-16-19-1-3 2-5 4-3l7 8V14a3 3 0 0 1 6 0v13V10a3 3 0 0 1 6 0v17V12a3 3 0 0 1 6 0v15V18a3 3 0 0 1 6 0v20c0 11-7 19-16 19z';
     const STAR = 'M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z';
@@ -5268,7 +5710,39 @@
       edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     };
 
-    const ic = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="${OL}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.star}</g></svg>`;
+    /* イラストの いろを、あざやかな 星ラボカラーに そろえる */
+    const COLOR_MAP = {
+      '#ffd34d': '#ffc928', '#7cc4f0': '#45adff', '#ff9aa2': '#ff6b8b', '#9bd39b': '#3ecf86', '#ffb27a': '#ff8c42',
+      '#c4b5fd': '#a48bff', '#7cc98a': '#34c27a', '#8fd19e': '#56d695', '#ff8a7a': '#ff6257', '#ef5b5b': '#ff4458',
+      '#ffd166': '#ffc23a', '#9fd3f0': '#66c4ff', '#bfe3f7': '#97d6ff', '#ffe08a': '#ffd34a', '#ff6b6b': '#ff4d61',
+      '#7c83e8': '#6a63ff', '#9aa0f0': '#8f8aff', '#5b61c9': '#4b44e0', '#ffc98a': '#ffb150', '#e8c39e': '#e8ad72',
+      '#5b6475': '#3a4166', '#c98d5a': '#c4773a', '#a0785a': '#9a6238', '#ffb3c7': '#ff8fb3', '#ffc2d1': '#ffa3c0',
+      '#7fb0e6': '#5a98ff', '#9fc6f0': '#7cb2ff', '#b8d6f5': '#a2c8ff', '#ff9f7a': '#ff8455', '#5aa9e6': '#3f9bff',
+      '#ffe066': '#ffd23d', '#ff5c6c': '#ff4060', '#6cc07a': '#35b866', '#f2a978': '#ff9d62', '#e8955f': '#f07f3e',
+      '#d9504d': '#e8384a', '#ef6f6c': '#ff5160', '#b8e0d2': '#8fe3c9', '#ffc8a8': '#ffb08a', '#9b8cf5': '#8b6cff',
+      '#c9ccf5': '#b6b4ff', '#e8e6ff': '#dcdaff', '#ffc93c': '#ffc11f', '#f2b33d': '#f5a623',
+    };
+    const _icCache = {};
+    const recolor = str => str.replace(/#[0-9a-fA-F]{6}\b/g, h => COLOR_MAP[h.toLowerCase()] || h);
+    const ic = (name, cls = 'ic') => {
+      const body = _icCache[name] || (_icCache[name] = recolor(ICONS[name] || ICONS.star));
+      return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g filter="url(#ic-gloss)" stroke="${OL}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+    };
+    /* つや（ぷっくり ひかる 立体感）の フィルター。ページに 1つだけ 置きます */
+    (function addGlossFilter() {
+      if (document.getElementById('ic-gloss')) return;
+      const d = document.createElement('div');
+      d.innerHTML = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <filter id="ic-gloss" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+          <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".75" specularExponent="22" lighting-color="#ffffff" result="s">
+            <fePointLight x="-30" y="-50" z="70"/>
+          </feSpecularLighting>
+          <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+          <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".5" k4="0"/>
+        </filter></defs></svg>`;
+      (document.body || document.documentElement).appendChild(d.firstChild);
+    })();
     const ui = (name, cls = 'ui') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${UI[name] || ''}</svg>`;
 
     /* ---- 星ラボの イラスト ---- */
@@ -5453,15 +5927,19 @@
 
 
     const DEFAULT_SETTINGS = {
-      fs: 1, theme: 'hoshizora', speak: true, rate: 0.9, sfx: true,
+      fs: 1, theme: 'uchu', speak: true, rate: 0.9, sfx: true,
       quiet: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
       ud: false
     };
     let S = Object.assign({}, DEFAULT_SETTINGS, store.get('settings', {}));
+    if (!store.get('design_v4', false)) { // あたらしい デザインに 1かいだけ きりかえ
+      if (S.theme === 'hoshizora') S.theme = 'uchu';
+      store.set('design_v4', true);
+    }
 
     function applySettings() {
       document.documentElement.style.setProperty('--fs', S.fs);
-      ['mori', 'umi', 'yoru', 'kukkiri'].forEach(t => document.body.classList.toggle('theme-' + t, S.theme === t));
+      ['uchu', 'mori', 'umi', 'yoru', 'kukkiri'].forEach(t => document.body.classList.toggle('theme-' + t, S.theme === t));
       document.body.classList.toggle('quiet', !!S.quiet);
       document.body.classList.toggle('ud', !!S.ud);
       $('#speak-toggle').setAttribute('aria-pressed', S.speak);
